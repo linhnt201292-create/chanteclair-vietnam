@@ -1,0 +1,291 @@
+import React, { useState } from 'react';
+import { 
+  Phone, Mail, MapPin, Clock, Send, CheckCircle2, 
+  Building2, MessageSquare, ShieldCheck, ChevronRight 
+} from 'lucide-react';
+import { companyInfo } from '../data/company';
+import { useLanguage } from '../context/LanguageContext';
+
+export default function ContactPage() {
+  const { language } = useLanguage();
+  const isEn = language === 'en';
+
+  const [formData, setFormData] = useState({
+    name: '',
+    phone: '',
+    email: '',
+    subject: '',
+    message: ''
+  });
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setSubmitted(true);
+  };
+
+  return (
+    <div className="bg-white min-h-screen">
+      
+      {/* 1. Header Banner */}
+      <section className="relative bg-gradient-to-r from-red-50 via-white to-blue-50 text-slate-900 py-20 text-center border-b border-red-100">
+        <div className="max-w-4xl mx-auto px-4 relative z-10 space-y-3">
+          <span className="inline-block bg-red-100 text-[#D9232E] text-xs uppercase font-extrabold px-3 py-1 rounded-full tracking-wider">
+            {isEn ? 'Have Questions? We Are Always Here To Help.' : 'Bạn Có Thắc Mắc? Chúng Tôi Luôn Sẵn Sàng Hỗ Trợ.'}
+          </span>
+          <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight">
+            {isEn ? 'Contact Us' : 'Liên Hệ Với Chúng Tôi'}
+          </h1>
+          <p className="text-sm sm:text-base text-slate-600 max-w-xl mx-auto">
+            {isEn 
+              ? 'For retail purchases, bulk hotel & restaurant supply, or official dealership inquiries, please reach out to us.' 
+              : 'Quý khách có nhu cầu mua lẻ, đặt mua số lượng lớn cho nhà hàng, khách sạn hoặc đăng ký đại lý phân phối vui lòng kết nối ngay.'}
+          </p>
+        </div>
+      </section>
+
+      {/* 2. 4 Contact Query Cards */}
+      <section className="py-16 bg-[#F8F9FA] border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            
+            {/* Card 1: Sales / Đặt hàng */}
+            <div className="bg-white p-6 rounded-xl border-2 border-red-200 text-center space-y-2 shadow-sm hover:border-[#D9232E] transition-colors">
+              <span className="text-xs uppercase font-extrabold text-[#D9232E] tracking-wider block">
+                {isEn ? 'Consultation & Orders' : 'Tư Vấn & Đặt Hàng'}
+              </span>
+              <h3 className="text-base font-bold text-slate-900">
+                {isEn ? 'Wholesale & Retail' : 'Bán Hàng Sỉ & Lẻ'}
+              </h3>
+              <a 
+                href={`tel:${companyInfo.hotline.replace(/\./g, '')}`}
+                className="text-xl font-black text-[#D9232E] hover:underline block"
+              >
+                {companyInfo.hotline}
+              </a>
+              <p className="text-[11px] text-slate-500">{isEn ? '24/7 Service including holidays' : 'Phục vụ 24/7 cả ngày lễ và chủ nhật'}</p>
+            </div>
+
+            {/* Card 2: CSKH */}
+            <div className="bg-white p-6 rounded-xl border border-slate-200 text-center space-y-2 shadow-sm hover:border-[#16387C] transition-colors">
+              <span className="text-xs uppercase font-extrabold text-[#16387C] tracking-wider block">
+                {isEn ? 'After-sales Support' : 'Hỗ Trợ Sau Bán Hàng'}
+              </span>
+              <h3 className="text-base font-bold text-slate-900">
+                {isEn ? 'Customer Care' : 'Chăm Sóc Khách Hàng'}
+              </h3>
+              <a 
+                href={`tel:${companyInfo.hotlineSecondary.replace(/\s/g, '')}`}
+                className="text-xl font-black text-[#16387C] hover:underline block"
+              >
+                {companyInfo.hotlineSecondary}
+              </a>
+              <p className="text-[11px] text-slate-500">{isEn ? 'Inquiries & Product Usage Guide' : 'Giải đáp thắc mắc & hướng dẫn sử dụng'}</p>
+            </div>
+
+            {/* Card 3: Zalo Chat */}
+            <div className="bg-white p-6 rounded-xl border border-blue-200 text-center space-y-2 shadow-sm hover:border-blue-500 transition-colors">
+              <span className="text-xs uppercase font-extrabold text-[#0068FF] tracking-wider block">
+                {isEn ? 'Online Advisory' : 'Tư Vấn Trực Tuyến'}
+              </span>
+              <h3 className="text-base font-bold text-slate-900">
+                {isEn ? 'Official Zalo' : 'Zalo Official'}
+              </h3>
+              <a 
+                href={`https://zalo.me/${companyInfo.zalo}`}
+                target="_blank"
+                rel="noreferrer"
+                className="text-xl font-black text-[#0068FF] hover:underline block"
+              >
+                {companyInfo.zalo}
+              </a>
+              <p className="text-[11px] text-slate-500">{isEn ? 'Instant chat for quotes & samples' : 'Chat ngay nhận hình ảnh & báo giá'}</p>
+            </div>
+
+            {/* Card 4: Đại Lý & B2B */}
+            <div className="bg-white p-6 rounded-xl border border-slate-200 text-center space-y-2 shadow-sm hover:border-emerald-600 transition-colors">
+              <span className="text-xs uppercase font-extrabold text-emerald-700 tracking-wider block">
+                {isEn ? 'Partnership' : 'Hợp Tác Kinh Doanh'}
+              </span>
+              <h3 className="text-base font-bold text-slate-900">
+                {isEn ? 'Dealer & B2B Supply' : 'Đại Lý & Phân Phối'}
+              </h3>
+              <a 
+                href={`mailto:${companyInfo.email}`}
+                className="text-sm font-bold text-slate-800 hover:text-[#D9232E] block truncate"
+              >
+                {companyInfo.email}
+              </a>
+              <p className="text-[11px] text-slate-500">{isEn ? 'Original wholesale discount terms' : 'Chính sách chiết khấu tận gốc'}</p>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Form & Office Locations */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            
+            {/* Left: Office Locations & Information */}
+            <div className="lg:col-span-5 space-y-6">
+              <div>
+                <span className="text-xs uppercase font-bold tracking-widest text-[#D9232E] block mb-1">
+                  {isEn ? 'Distribution Representation' : 'Đại Diện Phân Phối'}
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-black text-slate-900">
+                  {isEn ? 'Chanteclair Vietnam Offices' : 'Văn Phòng Chanteclair Việt Nam'}
+                </h2>
+              </div>
+
+              <div className="space-y-4 text-xs sm:text-sm text-slate-600">
+                <div className="p-4 rounded-xl border-2 border-red-100 bg-red-50/30 space-y-1">
+                  <div className="flex items-center gap-2 font-bold text-slate-900">
+                    <MapPin className="w-4 h-4 text-[#D9232E]" />
+                    <span>{isEn ? 'Headquarters (Ho Chi Minh City):' : 'Trụ sở chính (TP. Hồ Chí Minh):'}</span>
+                  </div>
+                  <p className="pl-6 text-slate-600">{companyInfo.address}</p>
+                </div>
+
+                <div className="p-4 rounded-xl border border-blue-100 bg-blue-50/30 space-y-1">
+                  <div className="flex items-center gap-2 font-bold text-slate-900">
+                    <MapPin className="w-4 h-4 text-[#16387C]" />
+                    <span>{isEn ? 'Northern Branch (Hanoi):' : 'Chi nhánh phía Bắc (Hà Nội):'}</span>
+                  </div>
+                  <p className="pl-6 text-slate-600">{companyInfo.hanoiOffice}</p>
+                </div>
+
+                <div className="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-1">
+                  <div className="flex items-center gap-2 font-bold text-slate-900">
+                    <Clock className="w-4 h-4 text-amber-600" />
+                    <span>{isEn ? 'Office Working Hours:' : 'Giờ làm việc văn phòng:'}</span>
+                  </div>
+                  <p className="pl-6 text-slate-600">{companyInfo.workingHours}</p>
+                </div>
+              </div>
+
+              <div className="p-4 rounded-xl bg-red-50 border-2 border-red-200 text-xs text-red-900 space-y-1">
+                <p className="font-bold text-[#D9232E]">{isEn ? '✓ 24/7 Sales Consultation:' : '✓ Hỗ trợ tư vấn bán hàng 24/7:'}</p>
+                <p>{isEn ? 'You can call our hotline anytime, including evenings and weekends.' : 'Quý khách có thể gọi trực tiếp đến số hotline bất cứ lúc nào, kể cả buổi tối và ngày nghỉ.'}</p>
+              </div>
+            </div>
+
+            {/* Right: Contact Form */}
+            <div className="lg:col-span-7 bg-white p-8 rounded-2xl border-2 border-slate-200 shadow-md">
+              <span className="text-xs uppercase font-extrabold tracking-widest text-[#D9232E] block mb-1">
+                {isEn ? 'Connect With Us!' : 'Hãy Kết Nối Cùng Chúng Tôi!'}
+              </span>
+              <h2 className="text-2xl font-black text-slate-900 mb-6">
+                {isEn ? 'We Value Your Feedback & Inquiries' : 'Lắng Nghe Mọi Ý Kiến Của Bạn'}
+              </h2>
+
+              {submitted ? (
+                <div className="p-8 bg-emerald-50 border border-emerald-200 rounded-xl text-center space-y-3 text-emerald-800">
+                  <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />
+                  <h3 className="text-lg font-bold">{isEn ? 'Thank you for your message!' : 'Cảm ơn bạn đã gửi tin nhắn!'}</h3>
+                  <p className="text-xs sm:text-sm text-emerald-700">
+                    {isEn ? 'Our Chanteclair advisory team will respond via phone or email within 15 minutes.' : 'Bộ phận tư vấn Chanteclair sẽ liên hệ lại với bạn qua số điện thoại hoặc email trong vòng 15 phút.'}
+                  </p>
+                  <button
+                    onClick={() => setSubmitted(false)}
+                    className="mt-4 text-xs font-bold text-[#D9232E] hover:underline"
+                  >
+                    {isEn ? 'Send another message' : 'Gửi tin nhắn khác'}
+                  </button>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-bold uppercase text-slate-700 mb-1">
+                        {isEn ? 'Full Name *' : 'Họ và tên *'}
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        placeholder={isEn ? 'John Doe' : 'Nguyễn Văn A'}
+                        value={formData.name}
+                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                        className="w-full px-4 py-2.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#D9232E]"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold uppercase text-slate-700 mb-1">
+                        {isEn ? 'Phone Number *' : 'Số điện thoại *'}
+                      </label>
+                      <input
+                        type="tel"
+                        required
+                        placeholder="0931xxxxxx"
+                        value={formData.phone}
+                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                        className="w-full px-4 py-2.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#D9232E]"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-bold uppercase text-slate-700 mb-1">
+                        Email
+                      </label>
+                      <input
+                        type="email"
+                        placeholder="email@example.com"
+                        value={formData.email}
+                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        className="w-full px-4 py-2.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#D9232E]"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold uppercase text-slate-700 mb-1">
+                        {isEn ? 'Inquiry Type' : 'Nhu cầu liên hệ'}
+                      </label>
+                      <select
+                        value={formData.subject}
+                        onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                        className="w-full px-4 py-2.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#D9232E] bg-white"
+                      >
+                        <option value="">{isEn ? '-- Select purpose --' : '-- Chọn nhu cầu --'}</option>
+                        <option value="Retail">{isEn ? 'Family Retail Consultation' : 'Tư vấn mua lẻ cho gia đình'}</option>
+                        <option value="Dealer">{isEn ? 'Become a Distributor / Dealer' : 'Đăng ký làm đại lý phân phối'}</option>
+                        <option value="B2B">{isEn ? 'Restaurant / Commercial Supply' : 'Báo giá nhà hàng / bếp công nghiệp'}</option>
+                        <option value="Other">{isEn ? 'Other inquiry' : 'Nhu cầu khác'}</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold uppercase text-slate-700 mb-1">
+                      {isEn ? 'Message' : 'Nội dung tin nhắn'}
+                    </label>
+                    <textarea
+                      rows={4}
+                      placeholder={isEn ? 'Enter product inquiry details, quantity, or questions...' : 'Nhập thông tin sản phẩm cần báo giá hoặc câu hỏi của bạn...'}
+                      value={formData.message}
+                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                      className="w-full px-4 py-2.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#D9232E]"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="bg-[#D9232E] hover:bg-[#B51B24] text-white text-xs font-bold uppercase tracking-widest px-8 py-3.5 transition-colors shadow-md shadow-red-500/25 rounded-lg"
+                  >
+                    {isEn ? 'SEND MESSAGE' : 'GỬI TIN NHẮN'}
+                  </button>
+                </form>
+              )}
+
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </div>
+  );
+}
