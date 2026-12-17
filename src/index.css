@@ -110,7 +110,6 @@
 body { color: var(--navy); }
 h1,h2,h3,h4 { text-wrap: balance; line-height: 1.22; }
 main :is(h1,h2,h3).font-black { font-weight: 750; }
-main :is(h2,h3,h4,p,a,button).uppercase,footer :is(h4,a) { text-transform:none; letter-spacing:normal; }
 main p.text-xs,footer p.text-xs { font-size: .875rem; line-height: 1.65; }
 main :is(.shadow-2xl,.shadow-xl),header .shadow-md { box-shadow:0 6px 24px #102f6410; }
 main section.bg-gradient-to-r { background: var(--navy); }
@@ -156,7 +155,8 @@ main section:not(.showcase).py-16 { padding-block:clamp(36px,5vw,76px); }
 .showcase-actions { display:flex; gap:16px; margin-top:32px; }
 .showcase-actions a {
   display:flex; align-items:center; justify-content:center; gap:12px; padding:14px 24px;
-  font-size:15px; font-weight:650; border:1px solid #ffffffb3; border-radius:32px; transition:.2s;
+  font-size:15px; font-weight:650; text-transform:uppercase; letter-spacing:0.04em;
+  border:1px solid #ffffffb3; border-radius:32px; transition:.2s;
 }
 .showcase-actions a:first-child { color:#a50822; background:white; border-color:white; box-shadow:0 5px 16px #60001526; }
 .showcase-actions a:hover { background:var(--navy); color:white; border-color:white; transform:translateY(-2px); }
@@ -220,18 +220,30 @@ footer li { line-height:1.6; }
 /* Contact controls stay outside the content column */
 .contact-dock { position:fixed; right:10px; bottom:24px; z-index:35; display:flex; flex-direction:column; gap:8px; }
 .contact-dock > * {
-  display:flex; align-items:center; justify-content:center; gap:8px; background:white;
-  width:44px; height:44px; font-size:14px; font-weight:700; border-radius:24px; box-shadow:0 3px 12px #102f641a;
+  display:flex; align-items:center; justify-content:center; gap:6px; background:white;
+  width:44px; height:44px; font-size:13px; font-weight:700; border-radius:24px;
+  box-shadow:0 3px 12px #102f641a; transition:transform .2s, background-color .2s, opacity .2s;
 }
-.contact-dock a { background:#0666dc; color:white; }
-.contact-dock a + a { background:var(--red); }
+.contact-dock a { color:white; }
+.contact-dock .dock-shopee { background:#EE4D2D; }
+.contact-dock .dock-tiktok { background:#111827; }
+.contact-dock .dock-zalo { background:#0666dc; }
+.contact-dock .dock-phone { background:var(--red); }
+.contact-dock .dock-top { background:white; color:var(--navy); border:1px solid #dfe6f1; }
 .contact-dock span { display:none; }
-.contact-dock a:hover { background:var(--navy); }
+.contact-dock a:hover { transform:scale(1.06); }
+.contact-dock .dock-top:hover { background:#f8fafc; }
 @media(max-width:1399px) {
-  .contact-dock { position:sticky; bottom:0; flex-direction:row; padding:6px 16px calc(6px + env(safe-area-inset-bottom)); background:white; box-shadow:0 -2px 14px #102f6412; justify-content:center; }
-  .contact-dock a { flex:1; max-width:200px; height:40px; }
-  .contact-dock span { display:inline; white-space:nowrap; }
-  .contact-dock button { height:40px; }
+  .contact-dock { position:sticky; bottom:0; flex-direction:row; padding:6px 12px calc(6px + env(safe-area-inset-bottom)); background:white; box-shadow:0 -2px 14px #102f6412; justify-content:center; gap:8px; }
+  .contact-dock a { height:40px; }
+  .contact-dock .dock-shopee,
+  .contact-dock .dock-tiktok { flex:none; width:40px; height:40px; padding:0; border-radius:9999px; }
+  .contact-dock .dock-shopee span,
+  .contact-dock .dock-tiktok span { display:none; }
+  .contact-dock .dock-zalo { flex:1; min-width:0; max-width:140px; padding:0 12px; font-size:13px; }
+  .contact-dock .dock-phone { flex:1.35; min-width:0; max-width:190px; padding:0 12px; font-size:13px; gap:6px; }
+  .contact-dock span { display:inline; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .contact-dock button { height:40px; width:40px; flex:none; }
 }
 @media(max-width:900px) {
   .showcase-inner { padding-inline:20px; }
@@ -354,7 +366,7 @@ body:has(.shop-sheet[open]) .contact-dock { visibility:hidden; }
 }
 @media(max-width:767px) {
   .shop-sheet:not(.menu-sheet) { margin:auto 0 0; border-radius:20px 20px 0 0; padding-bottom:env(safe-area-inset-bottom); }
-  .contact-dock { position:fixed; left:0; right:0; bottom:0; padding-inline:10px; }
+  .contact-dock { position:fixed; left:0; right:0; bottom:0; padding-inline:8px; gap:6px; }
   .site-shell { padding-bottom:calc(54px + env(safe-area-inset-bottom)); }
   header > div:first-child { padding:2px 10px; }
   header > div:first-child button { min-height:26px; }

@@ -2,7 +2,7 @@ import { connected, useLead } from '../components/useLead';
 import React, { useState } from 'react';
 import { 
   Phone, Mail, MapPin, Clock, Send, CheckCircle2, 
-  Building2, MessageSquare, ShieldCheck, ChevronRight 
+  Building2, MessageSquare, ShieldCheck, ChevronRight, ShoppingBag, ExternalLink 
 } from 'lucide-react';
 import { companyInfo } from '../data/company';
 import { useLanguage } from '../context/LanguageContext';
@@ -31,7 +31,7 @@ export default function ContactPage() {
           <span className="inline-block bg-red-100 text-[#D9232E] text-xs uppercase font-extrabold px-3 py-1 rounded-full tracking-wider">
             {isEn ? 'Have Questions? We Are Always Here To Help.' : 'Bạn Có Thắc Mắc? Chúng Tôi Luôn Sẵn Sàng Hỗ Trợ.'}
           </span>
-          <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight">
+          <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight uppercase">
             {isEn ? 'Contact Us' : 'Liên Hệ Với Chúng Tôi'}
           </h1>
           <p className="text-sm sm:text-base text-blue-100 max-w-xl mx-auto">
@@ -115,7 +115,7 @@ export default function ContactPage() {
                 <span className="text-xs uppercase font-bold tracking-widest text-[#D9232E] block mb-1">
                   {isEn ? 'Distribution Representation' : 'Đại Diện Phân Phối'}
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-black text-slate-900">
+                <h2 className="text-2xl sm:text-3xl font-black text-slate-900 uppercase">
                   {isEn ? 'Chanteclair Vietnam Office' : 'Văn Phòng Chanteclair Việt Nam'}
                 </h2>
               </div>
@@ -144,6 +144,33 @@ export default function ContactPage() {
                 <p className="font-bold text-[#D9232E]">{isEn ? '✓ 24/7 Sales Consultation:' : '✓ Hỗ trợ tư vấn bán hàng 24/7:'}</p>
                 <p>{isEn ? 'You can call our hotline anytime, including evenings and weekends.' : 'Quý khách có thể gọi trực tiếp đến số hotline bất cứ lúc nào, kể cả buổi tối và ngày nghỉ.'}</p>
               </div>
+
+              <div className="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2.5">
+                <span className="text-xs uppercase font-extrabold text-slate-800 tracking-wider block">
+                  {isEn ? 'Official Online Channels:' : 'Kênh Mua Sắm Chính Hãng:'}
+                </span>
+                <div className="grid grid-cols-2 gap-3">
+                  <a
+                    href={companyInfo.shopeeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-1.5 bg-[#EE4D2D] hover:bg-[#d43f20] text-white font-bold text-xs uppercase tracking-wider py-2.5 px-3 rounded-xl shadow-sm transition-colors"
+                  >
+                    <ShoppingBag className="w-3.5 h-3.5" />
+                    <span>Shopee Mall</span>
+                    <ExternalLink className="w-3 h-3 opacity-80" />
+                  </a>
+                  <a
+                    href={companyInfo.tiktokShopUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-1.5 bg-black hover:bg-slate-800 text-white font-bold text-xs uppercase tracking-wider py-2.5 px-3 rounded-xl shadow-sm transition-colors"
+                  >
+                    <span>TikTok Shop</span>
+                    <ExternalLink className="w-3 h-3 opacity-80" />
+                  </a>
+                </div>
+              </div>
             </div>
 
             {/* Right: Contact Form */}
@@ -151,7 +178,7 @@ export default function ContactPage() {
               <span className="text-xs uppercase font-extrabold tracking-widest text-[#D9232E] block mb-1">
                 {isEn ? 'Connect With Us!' : 'Hãy Kết Nối Cùng Chúng Tôi!'}
               </span>
-              <h2 className="text-2xl font-black text-slate-900 mb-6">
+              <h2 className="text-2xl font-black text-slate-900 mb-6 uppercase">
                 {isEn ? 'We Value Your Feedback & Inquiries' : 'Lắng Nghe Mọi Ý Kiến Của Bạn'}
               </h2>
 

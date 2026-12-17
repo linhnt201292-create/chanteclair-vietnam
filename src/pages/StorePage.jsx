@@ -43,7 +43,7 @@ export default function StorePage({ onOpenContact }) {
     setSearchParams(next);
   };
 
-  const capacities = ['all', '600ml', '625ml', '1.5L', '500ml', '750ml', '300g'];
+  const capacities = ['all', '600ml', '625ml', '1.5L', '500ml', '300g'];
 
   const localizedCategories = useMemo(
     () => getLocalizedCategories(language),
@@ -271,7 +271,7 @@ export default function StorePage({ onOpenContact }) {
             {/* Catalog Top Header Bar */}
             <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <h1 className="text-xl sm:text-2xl font-black text-slate-900">
+                <h1 className="text-xl sm:text-2xl font-black text-slate-900 uppercase">
                   {selectedCategory === 'all' 
                     ? (isEn ? 'All Chanteclair Products' : 'Tất Cả Sản Phẩm Chanteclair') 
                     : localizedCategories.find((c) => c.id === selectedCategory)?.name}

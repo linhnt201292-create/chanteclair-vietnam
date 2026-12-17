@@ -14,10 +14,11 @@ const featuredNames = {
   'marsiglia-spray': { vi: 'Xịt tẩy dầu mỡ Marseille', en: 'Marseille degreaser' },
   'limone-spray': { vi: 'Xịt tẩy dầu mỡ hương Chanh', en: 'Lemon degreaser' },
   'muschio-bianco-laundry': { vi: 'Nước giặt Xạ Hương Trắng', en: 'White musk laundry detergent' },
+  'lingerie-laundry': { vi: 'Nước giặt chuyên dụng đồ lót', en: 'Lingerie & delicates laundry soap' },
   'colli-polsini': { vi: 'Xịt tẩy cổ và tay áo Extra Power', en: 'Extra Power collar & cuff spray' },
   'piatti-arancia': { vi: 'Nước rửa chén Cam & Quýt', en: 'Orange & mandarin dish soap' },
   'bagno-spray': { vi: 'Xịt vệ sinh phòng tắm', en: 'Bathroom spray' },
-  'pavimenti-muschio': { vi: 'Nước lau sàn Xạ Hương Trắng', en: 'White musk floor cleaner' },
+  'wc-disincrostante': { vi: 'Xịt bọt tẩy cặn WC 360°', en: 'WC active foam descaler 360°' },
 };
 
 export default function HomePage({ onOpenContact }) {
@@ -126,15 +127,17 @@ export default function HomePage({ onOpenContact }) {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
 
           {/* Promo Card 1: Đỏ Chanteclair chủ đạo */}
-          <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#DC2626] via-[#B91C1C] to-[#991B1B] text-white p-8 sm:p-10 min-h-[380px] flex flex-col justify-end shadow-xl group">
-            <div className="absolute top-6 right-6 group-hover:scale-110 transition-transform duration-500">
-              <img loading="lazy" src="./images/marsiglia-spray.webp" alt={t('promo1_title')} className="h-48 object-contain filter drop-shadow-2xl" />
-            </div>
-            <div className="relative z-10 space-y-2 max-w-[210px]">
-              <span className="text-xs uppercase font-extrabold tracking-widest text-[#FEF08A] bg-black/20 px-2.5 py-1 rounded-md inline-block">
+          <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#DC2626] via-[#B91C1C] to-[#991B1B] text-white p-7 sm:p-8 min-h-[380px] flex flex-col justify-between shadow-xl group">
+            <div className="flex items-start justify-between gap-3 mb-4">
+              <span className="text-[11px] uppercase font-extrabold tracking-wider text-[#FEF08A] bg-black/25 px-2.5 py-1 rounded-md inline-block shrink-0">
                 {t('promo_bestseller')}
               </span>
-              <h3 className="text-2xl font-black leading-tight text-white">
+              <div className="shrink-0 group-hover:scale-105 transition-transform duration-500">
+                <img loading="lazy" src="./images/marsiglia-spray.webp" alt={t('promo1_title')} className="h-44 sm:h-48 w-auto object-contain filter drop-shadow-2xl" />
+              </div>
+            </div>
+            <div className="relative z-10 space-y-2.5 mt-auto">
+              <h3 className="text-xl sm:text-2xl font-black uppercase leading-tight text-white">
                 {t('promo1_title')}
               </h3>
               <p className="text-xs text-red-100">
@@ -152,16 +155,18 @@ export default function HomePage({ onOpenContact }) {
           </div>
 
           {/* Promo Card 2: Emerald Botanical cao cấp làm nổi bật chai trắng & nhãn xanh */}
-          <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#065F46] via-[#047857] to-[#0D9488] text-white p-8 sm:p-10 min-h-[380px] flex flex-col justify-end shadow-xl group">
+          <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#065F46] via-[#047857] to-[#0D9488] text-white p-7 sm:p-8 min-h-[380px] flex flex-col justify-between shadow-xl group">
             <div className="absolute top-10 right-8 w-40 h-40 bg-white/15 blur-2xl rounded-full pointer-events-none" />
-            <div className="absolute top-5 right-5 group-hover:scale-110 transition-transform duration-500">
-              <img loading="lazy" src="./images/muschio-bianco-laundry.webp" alt={t('promo2_title')} className="h-52 object-contain filter drop-shadow-[0_18px_28px_rgba(0,0,0,0.32)]" />
-            </div>
-            <div className="relative z-10 space-y-2 max-w-[210px]">
-              <span className="text-xs uppercase font-extrabold tracking-widest text-[#FEF08A] bg-black/20 px-2.5 py-1 rounded-md inline-block">
+            <div className="flex items-start justify-between gap-3 mb-4 relative z-10">
+              <span className="text-[11px] uppercase font-extrabold tracking-wider text-[#FEF08A] bg-black/25 px-2.5 py-1 rounded-md inline-block shrink-0">
                 {t('promo_white_musk')}
               </span>
-              <h3 className="text-2xl font-black leading-tight text-white">
+              <div className="shrink-0 group-hover:scale-105 transition-transform duration-500">
+                <img loading="lazy" src="./images/muschio-bianco-laundry.webp" alt={t('promo2_title')} className="h-44 sm:h-48 w-auto object-contain filter drop-shadow-[0_18px_28px_rgba(0,0,0,0.32)]" />
+              </div>
+            </div>
+            <div className="relative z-10 space-y-2.5 mt-auto">
+              <h3 className="text-xl sm:text-2xl font-black uppercase leading-tight text-white">
                 {t('promo2_title')}
               </h3>
               <p className="text-xs text-emerald-50/90">
@@ -179,15 +184,17 @@ export default function HomePage({ onOpenContact }) {
           </div>
 
           {/* Promo Card 3: XANH HOÀNG GIA (Royal Blue) điểm nhấn cho phòng tắm sáng bóng */}
-          <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#16387C] via-[#1E40AF] to-[#2563EB] text-white p-8 sm:p-10 min-h-[380px] flex flex-col justify-end shadow-xl group">
-            <div className="absolute top-6 right-6 group-hover:scale-110 transition-transform duration-500">
-              <img loading="lazy" src="./images/bagno-spray.webp" alt={t('promo3_title')} className="h-48 object-contain filter drop-shadow-2xl" />
-            </div>
-            <div className="relative z-10 space-y-2 max-w-[210px]">
-              <span className="text-xs uppercase font-extrabold tracking-widest text-[#FEF08A] bg-black/20 px-2.5 py-1 rounded-md inline-block">
+          <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#16387C] via-[#1E40AF] to-[#2563EB] text-white p-7 sm:p-8 min-h-[380px] flex flex-col justify-between shadow-xl group">
+            <div className="flex items-start justify-between gap-3 mb-4">
+              <span className="text-[11px] uppercase font-extrabold tracking-wider text-[#FEF08A] bg-black/25 px-2.5 py-1 rounded-md inline-block shrink-0">
                 {t('promo_shine')}
               </span>
-              <h3 className="text-2xl font-black leading-tight text-white">
+              <div className="shrink-0 group-hover:scale-105 transition-transform duration-500">
+                <img loading="lazy" src="./images/bagno-spray.webp" alt={t('promo3_title')} className="h-44 sm:h-48 w-auto object-contain filter drop-shadow-2xl" />
+              </div>
+            </div>
+            <div className="relative z-10 space-y-2.5 mt-auto">
+              <h3 className="text-xl sm:text-2xl font-black uppercase leading-tight text-white">
                 {t('promo3_title')}
               </h3>
               <p className="text-xs text-blue-100">
@@ -215,7 +222,7 @@ export default function HomePage({ onOpenContact }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
           <div className="text-center max-w-xl mx-auto mb-12 space-y-2">
-            <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight uppercase">
               {t('featured_title')}
             </h2>
             <div className="w-16 h-1 bg-[#DC2626] mx-auto my-3 rounded-full" />
@@ -308,7 +315,10 @@ export default function HomePage({ onOpenContact }) {
       {/* 5. SPECIAL BANNER */}
       <section className="relative py-16 bg-gradient-to-r from-[#DC2626] via-[#B91C1C] to-[#991B1B] text-white overflow-hidden shadow-inner">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-4">
-          <h2 className="text-2xl sm:text-4xl font-black max-w-2xl mx-auto leading-tight text-white">
+          <span className="inline-block bg-black/25 text-[#FEF08A] text-xs font-extrabold uppercase tracking-widest px-3.5 py-1 rounded-full">
+            {t('special_badge')}
+          </span>
+          <h2 className="text-2xl sm:text-4xl font-black max-w-2xl mx-auto leading-tight text-white uppercase">
             {t('special_title')}
           </h2>
           <p className="text-xs sm:text-sm text-red-100 max-w-xl mx-auto leading-relaxed">

@@ -22,7 +22,7 @@ export default function Navbar({ onOpenContact }) {
       <div className="bg-[#16387C] text-white text-xs py-1 px-4 border-b border-blue-900">
         <div className="max-w-7xl mx-auto flex flex-row items-center justify-between gap-1.5">
           <div className="flex items-center gap-2">
-            <span className="text-white font-semibold px-2 py-0.5 rounded text-[10px] uppercase tracking-wider shadow-2xs">
+            <span className="bg-[#DC2626] text-white font-black px-2.5 py-0.5 rounded text-[10px] uppercase tracking-wider shadow-2xs shrink-0">
               {t('topbar_badge')}
             </span>
             <span className="hidden md:inline text-blue-100 font-medium">
@@ -31,7 +31,17 @@ export default function Navbar({ onOpenContact }) {
           </div>
 
           <div className="flex items-center gap-3 font-semibold text-white">
-            <div className="flex items-center gap-1.5 pl-3 border-l border-blue-400/40">
+            <div className="hidden sm:flex items-center gap-1.5">
+              <span className="text-blue-200">{t('hotline_label')}</span>
+              <a
+                href={`tel:${companyInfo.hotline.replace(/[\s.]/g, '')}`}
+                className="text-[#FFCA08] hover:text-white flex items-center gap-1.5 font-black tracking-wide transition-colors"
+              >
+                <Phone className="w-3.5 h-3.5 fill-current" />
+                <span>{companyInfo.hotline}</span>
+              </a>
+            </div>
+            <div className="flex items-center gap-1.5 sm:pl-3 sm:border-l border-blue-400/40">
               <Globe className="w-3.5 h-3.5 text-blue-300 shrink-0" />
               <div className="inline-flex items-center bg-blue-950/70 rounded-full p-0.5 border border-blue-400/30 text-[10px] sm:text-[11px]">
                 <button
@@ -91,7 +101,7 @@ export default function Navbar({ onOpenContact }) {
           <nav className="hidden lg:flex items-center space-x-6 xl:space-x-10">
             <Link
               to="/"
-              className={`text-[15px] font-semibold transition-colors whitespace-nowrap py-2 relative ${isActive('/') ? 'text-[#DC2626]' : 'text-slate-700 hover:text-[#DC2626]'
+              className={`text-sm uppercase tracking-wider font-bold transition-colors whitespace-nowrap py-2 relative ${isActive('/') ? 'text-[#DC2626]' : 'text-slate-700 hover:text-[#DC2626]'
                 }`}
             >
               {t('nav_home')}
@@ -101,7 +111,7 @@ export default function Navbar({ onOpenContact }) {
             </Link>
             <Link
               to="/store"
-              className={`text-[15px] font-semibold transition-colors whitespace-nowrap py-2 relative ${isActive('/store') ? 'text-[#DC2626]' : 'text-slate-700 hover:text-[#DC2626]'
+              className={`text-sm uppercase tracking-wider font-bold transition-colors whitespace-nowrap py-2 relative ${isActive('/store') ? 'text-[#DC2626]' : 'text-slate-700 hover:text-[#DC2626]'
                 }`}
             >
               {t('nav_store')}
@@ -111,7 +121,7 @@ export default function Navbar({ onOpenContact }) {
             </Link>
             <Link
               to="/about"
-              className={`text-[15px] font-semibold transition-colors whitespace-nowrap py-2 relative ${isActive('/about') ? 'text-[#DC2626]' : 'text-slate-700 hover:text-[#DC2626]'
+              className={`text-sm uppercase tracking-wider font-bold transition-colors whitespace-nowrap py-2 relative ${isActive('/about') ? 'text-[#DC2626]' : 'text-slate-700 hover:text-[#DC2626]'
                 }`}
             >
               {t('nav_about')}
@@ -121,7 +131,7 @@ export default function Navbar({ onOpenContact }) {
             </Link>
             <Link
               to="/contact"
-              className={`text-[15px] font-semibold transition-colors whitespace-nowrap py-2 relative ${isActive('/contact') ? 'text-[#DC2626]' : 'text-slate-700 hover:text-[#DC2626]'
+              className={`text-sm uppercase tracking-wider font-bold transition-colors whitespace-nowrap py-2 relative ${isActive('/contact') ? 'text-[#DC2626]' : 'text-slate-700 hover:text-[#DC2626]'
                 }`}
             >
               {t('nav_contact')}
@@ -135,11 +145,11 @@ export default function Navbar({ onOpenContact }) {
           <div className="hidden lg:flex items-center shrink-0">
             <button
               onClick={() => onOpenContact()}
-              className="flex items-center gap-2 bg-[#DC2626] hover:bg-[#B91C1C] text-white px-6 py-2.5 rounded-full text-xs font-bold shadow-md shadow-red-500/25 transition-all hover:shadow-lg hover:-translate-y-0.5 whitespace-nowrap"
+              className="flex items-center gap-2 bg-[#DC2626] hover:bg-[#B91C1C] text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wide shadow-md shadow-red-500/25 transition-all hover:shadow-lg hover:-translate-y-0.5 whitespace-nowrap"
               title={language === 'en' ? 'Order by phone' : 'Gọi đặt hàng'}
             >
               <Phone className="w-3.5 h-3.5 fill-white" />
-              <span>{companyInfo.hotline}</span>
+              <span>{t('nav_hotline_btn')} {companyInfo.hotline}</span>
             </button>
           </div>
 

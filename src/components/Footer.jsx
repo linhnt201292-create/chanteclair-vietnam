@@ -96,11 +96,6 @@ export default function Footer() {
                   {isEn ? 'Dishwashing liquids' : 'Nước rửa chén'}
                 </Link>
               </li>
-              <li>
-                <Link to="/store?category=floor" className="hover:text-white transition-colors">
-                  {isEn ? 'Multi-surface floor cleaner' : 'Nước lau sàn đa năng'}
-                </Link>
-              </li>
             </ul>
           </div>
 
@@ -134,6 +129,29 @@ export default function Footer() {
               <div>
                 <span className="text-blue-100 block text-[11px]">{t('footer_email')}</span>
                 <a className="text-white hover:underline" href={`mailto:${companyInfo.email}`}>{companyInfo.email}</a>
+              </div>
+              <div className="pt-2 border-t border-white/10">
+                <span className="text-blue-100 block text-[11px] mb-1.5">
+                  {isEn ? 'Official Online Stores:' : 'Gian Hàng Chính Hãng:'}
+                </span>
+                <div className="grid grid-cols-2 gap-2">
+                  <a
+                    href={companyInfo.shopeeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center bg-[#EE4D2D] hover:bg-[#d43f20] text-white font-bold py-2 px-2 rounded-lg text-[11px] transition-colors uppercase tracking-wide"
+                  >
+                    Shopee Mall
+                  </a>
+                  <a
+                    href={companyInfo.tiktokShopUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center bg-black hover:bg-slate-800 text-white font-bold py-2 px-2 rounded-lg text-[11px] border border-white/20 transition-colors uppercase tracking-wide"
+                  >
+                    TikTok Shop
+                  </a>
+                </div>
               </div>
             </div>
           </div>

@@ -4,7 +4,6 @@ const categoryDefinitions = [
   { id: "laundry", name: "Giặt xả", nameEn: "Laundry Care", icon: "Shirt" },
   { id: "dish", name: "Rửa chén", nameEn: "Dishwashing", icon: "UtensilsCrossed" },
   { id: "bathroom", name: "Phòng tắm & WC", nameEn: "Bathroom & WC", icon: "Bath" },
-  { id: "floor", name: "Lau sàn", nameEn: "Floor Care", icon: "Home" },
 ];
 
 export const products = [
@@ -82,62 +81,6 @@ export const products = [
     }
   },
   {
-    id: "marsiglia-refill",
-    title: "Túi Nạp Refill Tẩy Dầu Mỡ Chanteclair - Hương Marseille",
-    italianName: "Sgrassatore Universale Marsiglia Refill",
-    category: "degreaser",
-    categoryName: "Chất Tẩy Dầu Mỡ Đa Năng",
-    volume: "Túi refill 600 ml",
-    capacity: "600ml",
-    scent: "Hương Marseille truyền thống",
-    origin: "100% Sản xuất và nhập khẩu từ Ý",
-    badge: "Tiết Kiệm 25%",
-    isFeatured: false,
-    image: "./images/marsiglia-refill.webp",
-    shortDesc: "Túi nạp refill 600ml tiết kiệm chi phí, giảm 80% rác thải nhựa, giữ trọn sức mạnh đánh tan dầu mỡ nguyên bản.",
-    tagline: "Tiết kiệm chi phí – Bảo vệ môi trường",
-    features: [
-      "Công thức nguyên bản đậm đặc tương đương chai xịt 600ml",
-      "Tiết kiệm chi phí tới 25% cho người tiêu dùng",
-      "Giảm 80% lượng rác thải nhựa ra môi trường",
-      "Nắp vặn kín tiện lợi dễ rót vào chai xịt sẵn có"
-    ],
-    surfaces: ["Thép không gỉ, gốm sứ, đồ vải, máy hút mùi, bếp nấu"],
-    dirtTypes: ["Dầu mỡ bám dính lâu ngày", "Dầu chiên rán cháy khét"],
-    instructions: "Vặn mở nắp túi refill và rót đầy vào chai xịt Chanteclair 600ml đã dùng hết.",
-    specifications: {
-      sku: "CHANTE-REFILL-MARS-600",
-      type: "Túi nạp sinh thái Eco-pack",
-      volume: "600 ml",
-      packaging: "Túi màng nhôm bảo quản độ tươi của mùi hương"
-    },
-    en: {
-      title: "Chanteclair Universal Degreaser Refill - Marseille Scent",
-      categoryName: "Universal Degreasers",
-      volume: "600 ml Refill Pouch",
-      scent: "Traditional Marseille Soap",
-      origin: "100% Made & Imported from Italy",
-      badge: "Save 25%",
-      shortDesc: "Eco-friendly 600ml refill pouch that cuts plastic waste by 80% while keeping full original degreasing power.",
-      tagline: "Cost-saving – Eco-friendly",
-      features: [
-        "Same concentrated original formula as the 600ml trigger spray bottle",
-        "Saves up to 25% on household cleaning costs",
-        "Reduces plastic waste by up to 80%",
-        "Convenient twist-cap spout for spill-free refilling"
-      ],
-      surfaces: ["Stainless steel, ceramics, fabrics, range hoods, kitchen stoves"],
-      dirtTypes: ["Aged sticky grease", "Burnt frying oil"],
-      instructions: "Unscrew the refill cap and carefully pour into your empty 600ml Chanteclair spray bottle.",
-      specifications: {
-        sku: "CHANTE-REFILL-MARS-600",
-        type: "Eco-pack Refill Pouch",
-        volume: "600 ml",
-        packaging: "Protective pouch preserving fragrance freshness"
-      }
-    }
-  },
-  {
     id: "limone-spray",
     title: "Chất Tẩy Dầu Mỡ Đa Năng Chanteclair - Hương Chanh",
     italianName: "Sgrassatore Universale Limone Spray",
@@ -202,62 +145,6 @@ export const products = [
         type: "Foam Trigger Spray",
         volume: "600 ml",
         packaging: "Ergonomic spray bottle with safety lock"
-      }
-    }
-  },
-  {
-    id: "limone-refill",
-    title: "Túi Nạp Refill Tẩy Dầu Mỡ Chanteclair - Hương Chanh",
-    italianName: "Sgrassatore Universale Limone Refill",
-    category: "degreaser",
-    categoryName: "Chất Tẩy Dầu Mỡ Đa Năng",
-    volume: "Túi refill 600 ml",
-    capacity: "600ml",
-    scent: "Hương chanh tươi mát",
-    origin: "100% Sản xuất và nhập khẩu từ Ý",
-    badge: "Kinh Tế & Xanh",
-    isFeatured: false,
-    image: "./images/limone-refill.webp",
-    shortDesc: "Túi nạp refill hương chanh 600ml kinh tế, tiện dụng để tái sử dụng chai xịt sẵn có tại nhà.",
-    tagline: "Tái nạp dễ dàng – Tiết kiệm vượt trội",
-    features: [
-      "Giữ nguyên 100% chất lượng tẩy dầu mỡ và hương thơm sảng khoái",
-      "Giải pháp tiêu dùng thông minh, tiết kiệm tối đa ngân sách gia đình",
-      "Dễ dàng chiết rót với miệng túi thiết kế thông minh",
-      "Thân thiện môi trường, giảm thiểu lượng rác thải nhựa tiêu thụ"
-    ],
-    surfaces: ["Thép không gỉ, bếp ga, lò nướng, hút mùi, gốm sứ, vải"],
-    dirtTypes: ["Dầu mỡ bếp, mảng bám dầu cháy bám dính"],
-    instructions: "Rót dung dịch vào chai xịt Chanteclair hương chanh 600ml và vặn chặt đầu xịt để sử dụng tiếp.",
-    specifications: {
-      sku: "CHANTE-REFILL-LIMO-600",
-      type: "Túi nạp Eco",
-      volume: "600 ml",
-      packaging: "Túi nạp tiện lợi chống đổ tràn"
-    },
-    en: {
-      title: "Chanteclair Universal Degreaser Refill - Fresh Lemon",
-      categoryName: "Universal Degreasers",
-      volume: "600 ml Refill Pouch",
-      scent: "Fresh Lemon",
-      origin: "100% Made & Imported from Italy",
-      badge: "Eco & Smart Choice",
-      shortDesc: "Economical 600ml lemon degreaser refill pouch designed for easy reuse of your home spray bottle.",
-      tagline: "Easy refill – Smart household savings",
-      features: [
-        "100% original degreasing strength and crisp lemon fragrance",
-        "Smart budget-friendly solution for daily home cleaning",
-        "Spill-free pouring spout for quick refilling",
-        "Eco-conscious packaging significantly reducing single-use plastic"
-      ],
-      surfaces: ["Stainless steel, gas stoves, ovens, hoods, ceramics, fabrics"],
-      dirtTypes: ["Kitchen grease, burnt-on cooking deposits"],
-      instructions: "Pour the liquid into your 600ml Chanteclair Lemon spray bottle and tighten the trigger head.",
-      specifications: {
-        sku: "CHANTE-REFILL-LIMO-600",
-        type: "Eco Refill Pouch",
-        volume: "600 ml",
-        packaging: "Anti-spill easy-pour pouch"
       }
     }
   },
@@ -342,7 +229,7 @@ export const products = [
     scent: "Hương hoa dịu nhẹ nữ tính",
     origin: "100% Sản xuất và nhập khẩu từ Ý",
     badge: "Chuyên Cho Đồ Lót",
-    isFeatured: false,
+    isFeatured: true,
     image: "./images/lingerie-laundry.webp",
     shortDesc: "Công thức dịu nhẹ bảo vệ sợi vải nhạy cảm, diệt khuẩn tối ưu, dành riêng cho nội y và đồ em bé.",
     tagline: "Kháng khuẩn dịu êm – Bảo vệ đồ lót mỏng manh",
@@ -742,7 +629,7 @@ export const products = [
     scent: "Hương thơm vệ sinh diệt khuẩn tươi mát",
     origin: "100% Sản xuất và nhập khẩu từ Ý",
     badge: "Xịt Ngược 360° Đột Phá",
-    isFeatured: false,
+    isFeatured: true,
     image: "./images/wc-disincrostante.webp",
     shortDesc: "Xịt bọt hoạt tính WC Disincrostante Mousse (625ml): Tẩy ố vàng, dùng được cả khi xịt ngược.",
     tagline: "«Xịt ngược 360° – Đánh bay cặn ố vàng WC»",
@@ -794,74 +681,6 @@ export const products = [
         type: "360° Active Descaling Mousse",
         volume: "625 ml",
         packaging: "Exclusive Sottosopra upside-down spray nozzle"
-      }
-    }
-  },
-
-  // 5. NHÓM NƯỚC LAU SÀN ĐA NĂNG (FLOOR DETERGENTS)
-  {
-    id: "pavimenti-muschio",
-    title: "Nước Lau Sàn Đa Năng Chanteclair Hương Xạ Hương Trắng (750ml)",
-    italianName: "Sgrassatore Grandi Superfici Pavimenti Muschio Bianco",
-    category: "floor",
-    categoryName: "Nước Lau Sàn Đa Năng",
-    volume: "Chai 750 ml",
-    capacity: "750ml",
-    scent: "Hương Xạ Hương Trắng (Muschio Bianco) sang trọng",
-    origin: "100% Sản xuất và nhập khẩu từ Ý",
-    badge: "Không Cần Lau Lại Với Nước",
-    isFeatured: true,
-    image: "./images/pavimenti-muschio.webp",
-    shortDesc: "Nước Lau Sàn Đa Năng (750ml) - Phiên bản: Hương Xạ Hương Trắng. Sạch bóng nhanh, không cần lau lại với nước, phù hợp gạch gres, đá hoa cương, gốm sứ.",
-    tagline: "«Sạch bóng nhanh – Không cần lau lại với nước»",
-    features: [
-      "Công thức đặc biệt mạnh mẽ làm sạch hiệu quả các bề mặt diện tích rộng",
-      "Loại bỏ cả những vết bẩn dầu mỡ cứng đầu bám dính trên mặt sàn",
-      "Khô nhanh chóng (Asciuga Rapido), sạch bóng loáng không để lại vệt mờ",
-      "KHÔNG CẦN LAU LẠI VỚI NƯỚC, lưu hương xạ hương trắng cao cấp cả ngày"
-    ],
-    surfaces: [
-      "Gạch gres bóng kiếng",
-      "Đá hoa cương (Granite) & đá cẩm thạch (Marble)",
-      "Gạch gốm sứ tráng men",
-      "Sàn đá nhân tạo cao cấp"
-    ],
-    dirtTypes: ["Vết dầu mỡ nhà bếp bám sàn", "Vết ố bẩn thức ăn rơi vãi", "Bụi bẩn bám dính"],
-    instructions: "Pha loãng: Hòa 1 nắp (50ml) vào 5 lít nước sạch để lau sàn nhà hàng ngày. Với vết bẩn dầu mỡ cứng đầu: Đổ trực tiếp một ít dung dịch lên vết bẩn rồi dùng cây lau ẩm lau sạch.",
-    specifications: {
-      sku: "CHANTE-FLOOR-MB-750",
-      type: "Dung dịch lau sàn đậm đặc",
-      volume: "750 ml",
-      packaging: "Chai quai cầm công thái học có nắp đong ml chuẩn"
-    },
-    en: {
-      title: "Chanteclair Multi-Surface Floor Degreaser - White Musk (750ml)",
-      categoryName: "Multi-Surface Floor Care",
-      volume: "750 ml Bottle",
-      scent: "Luxurious White Musk (Muschio Bianco)",
-      origin: "100% Made & Imported from Italy",
-      badge: "No Rinsing Required",
-      shortDesc: "Multi-Surface Floor Cleaner (750ml) in White Musk: fast-drying, no-rinse brilliance for porcelain stoneware, granite, and ceramic tiles.",
-      tagline: "«Quick-dry brilliance – No rinsing needed»",
-      features: [
-        "Powerful formula engineered to clean large household floor areas fast",
-        "Removes sticky kitchen grease and stubborn tracked-in dirt effortlessly",
-        "Fast-drying (Asciuga Rapido) finish leaves zero streaks or sticky residue",
-        "NO RINSING REQUIRED — fills your home with long-lasting White Musk scent"
-      ],
-      surfaces: [
-        "Porcelain Stoneware (Gres)",
-        "Granite & Marble Floors",
-        "Glazed Ceramic Tiles",
-        "Engineered Stone Flooring"
-      ],
-      dirtTypes: ["Kitchen floor grease", "Food & drink spills", "Everyday tracked dirt"],
-      instructions: "Diluted use: Add 1 cap (50ml) into 5L of water for daily mopping. For stubborn grease spots, pour directly onto the stain and wipe with a damp mop.",
-      specifications: {
-        sku: "CHANTE-FLOOR-MB-750",
-        type: "Concentrated Floor Degreaser",
-        volume: "750 ml",
-        packaging: "Ergonomic handle bottle with measuring cap"
       }
     }
   }

@@ -6,8 +6,8 @@ export function metadata(path, language = 'vi') {
   const en = language === 'en';
   const product = getLocalizedProduct(products.find(p => path === '/product/' + p.id), language);
   const sections = {
-    '/': en ? ['Chanteclair Vietnam', 'Explore Italian cleaning products for kitchens, bathrooms, floors and laundry.']
-      : ['Chanteclair Việt Nam', 'Khám phá dòng sản phẩm làm sạch từ Ý dành cho nhà bếp, phòng tắm, sàn nhà và quần áo.'],
+    '/': en ? ['Chanteclair Vietnam', 'Explore Italian cleaning products for kitchens, bathrooms, dishwashing and laundry.']
+      : ['Chanteclair Việt Nam', 'Khám phá dòng sản phẩm làm sạch từ Ý dành cho nhà bếp, phòng tắm, rửa chén và quần áo.'],
     '/store': en ? ['Cleaning products', 'Find Chanteclair products by use, fragrance and size.']
       : ['Sản phẩm Chanteclair', 'Tìm và so sánh các sản phẩm Chanteclair theo nhu cầu làm sạch, mùi hương và dung tích.'],
     '/about': en ? ['About us', 'Discover the story of Chanteclair and the tradition of Marseille soap.']

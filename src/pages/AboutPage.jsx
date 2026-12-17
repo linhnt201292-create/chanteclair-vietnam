@@ -21,7 +21,7 @@ export default function AboutPage({ onOpenContact }) {
           <span className="inline-block bg-red-100 text-[#DC2626] text-xs uppercase font-extrabold px-3 py-1 rounded-full tracking-wider">
             {t('about_header_badge')}
           </span>
-          <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight">
+          <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight uppercase">
             {t('about_header_title')}
           </h1>
           <p className="text-sm sm:text-base text-blue-100 max-w-xl mx-auto">
@@ -43,7 +43,7 @@ export default function AboutPage({ onOpenContact }) {
           <span className="text-xs uppercase font-bold tracking-widest text-[#D9232E] block mb-2">
             {t('about_achieve_badge')}
           </span>
-          <h2 className="text-2xl sm:text-3xl font-black text-slate-900 mb-12">
+          <h2 className="text-2xl sm:text-3xl font-black text-slate-900 mb-12 uppercase">
             {t('about_achieve_title')}
           </h2>
 
@@ -81,7 +81,7 @@ export default function AboutPage({ onOpenContact }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
           <div className="text-center max-w-2xl mx-auto mb-16 space-y-2">
-            <h2 className="text-2xl sm:text-3xl font-black text-slate-900">
+            <h2 className="text-2xl sm:text-3xl font-black text-slate-900 uppercase">
               {t('about_pillars_title')}
             </h2>
             <div className="w-16 h-1 bg-[#D9232E] mx-auto my-3 rounded-full" />

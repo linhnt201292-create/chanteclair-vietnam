@@ -139,8 +139,11 @@ export default function IdentityCardSection({ compact = false }) {
 
         {/* Running Flags Strip (Ảnh cờ chạy liên tục) */}
         <div className="space-y-4">
-          <div className="text-center space-y-1.5">
-            <h3 className="text-lg sm:text-2xl font-black text-slate-900 uppercase">
+          <div className="text-center space-y-2">
+            <span className="inline-block bg-red-100 text-[#DC2626] text-[11px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full">
+              {t('marquee_badge')}
+            </span>
+            <h3 className="text-xl sm:text-3xl font-black text-slate-900 uppercase tracking-tight">
               {t('marquee_title')}
             </h3>
             <p className="text-xs text-slate-500">
