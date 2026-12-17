@@ -1,10 +1,12 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Sparkles, ShieldCheck, HeartHandshake, ArrowRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
 export default function ItalianEssenceSection({ onOpenContact }) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const { pathname } = useLocation();
+  const isAboutPage = pathname.replace(/\/$/, '') === '/about';
 
   return (
     <section className="py-16 sm:py-20 bg-gradient-to-b from-white via-red-50/20 to-white border-b border-red-100">
@@ -18,7 +20,7 @@ export default function ItalianEssenceSection({ onOpenContact }) {
           </div>
           
           <div className="flex items-center justify-center gap-3">
-            <img src="./images/logo.png" alt="Chanteclair Logo" className="h-10 sm:h-12 w-auto object-contain" />
+            <img loading="lazy" src="./images/logo.webp" alt="Chanteclair Logo" className="h-10 sm:h-12 w-auto object-contain" />
             <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight uppercase">
               {t('essence_title')}
             </h2>
@@ -81,21 +83,23 @@ export default function ItalianEssenceSection({ onOpenContact }) {
                 <ArrowRight className="w-4 h-4" />
               </Link>
               
-              <Link
-                to="/about"
-                className="inline-flex items-center gap-2 border border-slate-300 hover:border-slate-400 text-slate-700 text-xs font-bold uppercase tracking-wider px-6 py-3.5 rounded-xl hover:bg-slate-50 transition-all"
-              >
-                <span>{t('essence_btn_about')}</span>
-              </Link>
+              {!isAboutPage && (
+                <Link
+                  to="/about"
+                  className="inline-flex items-center gap-2 border border-slate-300 hover:border-slate-400 text-slate-700 text-xs font-bold uppercase tracking-wider px-6 py-3.5 rounded-xl hover:bg-slate-50 transition-all"
+                >
+                  <span>{t('essence_btn_about')}</span>
+                </Link>
+              )}
             </div>
           </div>
 
           {/* Right Image Column: Family Cleaning */}
           <div className="lg:col-span-6">
             <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-slate-100 group">
-              <img
-                src="./images/family-cleaning.jpg"
-                alt="Chanteclair Italian Cleaning"
+              <img loading="lazy"
+                src="./images/family-cleaning.webp"
+                alt={language === 'en' ? 'Family cleaning with Chanteclair' : 'Gia đình dọn nhà cùng Chanteclair'}
                 className="w-full h-auto object-cover group-hover:scale-103 transition-transform duration-700"
               />
               

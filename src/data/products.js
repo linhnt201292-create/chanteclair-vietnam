@@ -1,10 +1,10 @@
-export const categories = [
-  { id: "all", name: "Tất cả", nameEn: "All Products", count: 13, icon: "LayoutGrid" },
-  { id: "degreaser", name: "Tẩy dầu mỡ", nameEn: "Degreasers", count: 4, icon: "Flame" },
-  { id: "laundry", name: "Giặt xả", nameEn: "Laundry Care", count: 4, icon: "Shirt" },
-  { id: "dish", name: "Rửa chén", nameEn: "Dishwashing", count: 2, icon: "UtensilsCrossed" },
-  { id: "bathroom", name: "Phòng tắm & WC", nameEn: "Bathroom & WC", count: 2, icon: "Bath" },
-  { id: "floor", name: "Lau sàn", nameEn: "Floor Care", count: 1, icon: "Home" },
+const categoryDefinitions = [
+  { id: "all", name: "Tất cả", nameEn: "All Products", icon: "LayoutGrid" },
+  { id: "degreaser", name: "Tẩy dầu mỡ", nameEn: "Degreasers", icon: "Flame" },
+  { id: "laundry", name: "Giặt xả", nameEn: "Laundry Care", icon: "Shirt" },
+  { id: "dish", name: "Rửa chén", nameEn: "Dishwashing", icon: "UtensilsCrossed" },
+  { id: "bathroom", name: "Phòng tắm & WC", nameEn: "Bathroom & WC", icon: "Bath" },
+  { id: "floor", name: "Lau sàn", nameEn: "Floor Care", icon: "Home" },
 ];
 
 export const products = [
@@ -21,7 +21,7 @@ export const products = [
     origin: "100% Sản xuất và nhập khẩu từ Ý",
     badge: "Bán Chạy Số 1 Nước Ý",
     isFeatured: true,
-    image: "./images/marsiglia-spray.png",
+    image: "./images/marsiglia-spray.webp",
     shortDesc: "Siêu mạnh trên mọi bề mặt: thép không gỉ, vải, gốm sứ, vết dầu mỡ cứng đầu, máy hút mùi, xe máy.",
     tagline: "«Bạn dùng cho mọi thứ, ở đâu cũng hiệu quả»",
     features: [
@@ -90,10 +90,10 @@ export const products = [
     volume: "Túi refill 600 ml",
     capacity: "600ml",
     scent: "Hương Marseille truyền thống",
-    origin: "100% Nhập khẩu từ Ý",
+    origin: "100% Sản xuất và nhập khẩu từ Ý",
     badge: "Tiết Kiệm 25%",
     isFeatured: false,
-    image: "./images/marsiglia-refill.png",
+    image: "./images/marsiglia-refill.webp",
     shortDesc: "Túi nạp refill 600ml tiết kiệm chi phí, giảm 80% rác thải nhựa, giữ trọn sức mạnh đánh tan dầu mỡ nguyên bản.",
     tagline: "Tiết kiệm chi phí – Bảo vệ môi trường",
     features: [
@@ -116,7 +116,7 @@ export const products = [
       categoryName: "Universal Degreasers",
       volume: "600 ml Refill Pouch",
       scent: "Traditional Marseille Soap",
-      origin: "100% Imported from Italy",
+      origin: "100% Made & Imported from Italy",
       badge: "Save 25%",
       shortDesc: "Eco-friendly 600ml refill pouch that cuts plastic waste by 80% while keeping full original degreasing power.",
       tagline: "Cost-saving – Eco-friendly",
@@ -149,8 +149,8 @@ export const products = [
     origin: "100% Sản xuất và nhập khẩu từ Ý",
     badge: "Hương Chanh Tươi Mát",
     isFeatured: true,
-    image: "./images/limone-spray.png",
-    shortDesc: "Đánh bay dầu mỡ cứng đầu kết hợp hương chanh tươi mát, khử sạch mùi tanh tanh thức ăn nhà bếp tức thì.",
+    image: "./images/limone-spray.webp",
+    shortDesc: "Đánh bay dầu mỡ cứng đầu kết hợp hương chanh tươi mát, khử sạch mùi tanh thức ăn nhà bếp tức thì.",
     tagline: "Sạch bong dầu mỡ – Thơm ngát hương chanh",
     features: [
       "Sức mạnh tẩy dầu mỡ siêu cấp tương đương phiên bản Marseille",
@@ -214,10 +214,10 @@ export const products = [
     volume: "Túi refill 600 ml",
     capacity: "600ml",
     scent: "Hương chanh tươi mát",
-    origin: "100% Nhập khẩu từ Ý",
+    origin: "100% Sản xuất và nhập khẩu từ Ý",
     badge: "Kinh Tế & Xanh",
     isFeatured: false,
-    image: "./images/limone-refill.png",
+    image: "./images/limone-refill.webp",
     shortDesc: "Túi nạp refill hương chanh 600ml kinh tế, tiện dụng để tái sử dụng chai xịt sẵn có tại nhà.",
     tagline: "Tái nạp dễ dàng – Tiết kiệm vượt trội",
     features: [
@@ -240,7 +240,7 @@ export const products = [
       categoryName: "Universal Degreasers",
       volume: "600 ml Refill Pouch",
       scent: "Fresh Lemon",
-      origin: "100% Imported from Italy",
+      origin: "100% Made & Imported from Italy",
       badge: "Eco & Smart Choice",
       shortDesc: "Economical 600ml lemon degreaser refill pouch designed for easy reuse of your home spray bottle.",
       tagline: "Easy refill – Smart household savings",
@@ -269,17 +269,17 @@ export const products = [
     italianName: "Sapone da Bucato Muschio Bianco (1.5L)",
     category: "laundry",
     categoryName: "Xà Phòng Giặt Lỏng Cao Cấp",
-    volume: "Chai 1.5 L (50 lần giặt)",
+    volume: "Can 1.5L (50 lần giặt)",
     capacity: "1.5L",
     scent: "Xạ Hương Trắng (Muschio Bianco) quý phái",
     origin: "100% Sản xuất và nhập khẩu từ Ý",
     badge: "Công Thức Mới Cực Mạnh",
     isFeatured: true,
-    image: "./images/muschio-bianco-laundry.png",
+    image: "./images/muschio-bianco-laundry.webp",
     shortDesc: "Dành cho vải mỏng manh, cotton, len cashmere, diệt khuẩn và giữ hương thơm tự nhiên.",
     tagline: "«Mạnh mẽ trên vết bẩn – Nâng niu sợi vải»",
     features: [
-      "Công thức Nuovò Più Potente tăng cường sức mạnh đánh bay vết ố mồ hôi, thức ăn",
+      "Công thức Nuovo Più Potente tăng cường sức mạnh đánh bay vết ố mồ hôi, thức ăn",
       "Chuyên biệt cho vải mỏng manh, cotton cao cấp, vải lanh, len và cashmere",
       "Nắp định lượng độc quyền có dập nổi logo chú gà trống định lượng chính xác",
       "Lưu lại hương thơm Xạ Hương Trắng quý phái, thanh tao suốt cả ngày dài"
@@ -302,14 +302,14 @@ export const products = [
     en: {
       title: "Chanteclair Liquid Laundry Soap - White Musk (1.5L)",
       categoryName: "Premium Liquid Laundry Soap",
-      volume: "1.5 L Bottle (50 Washes)",
+      volume: "1.5L Bottle (50 Washes)",
       scent: "Noble White Musk (Muschio Bianco)",
       origin: "100% Made & Imported from Italy",
       badge: "New Stronger Formula",
       shortDesc: "Specially crafted for delicate garments, cotton, wool & cashmere; sanitizes and leaves a lasting natural fragrance.",
       tagline: "«Tough on stains – Gentle on delicate fibers»",
       features: [
-        "Nuovò Più Potente boosted formula removes sweat and food stains effortlessly",
+        "Nuovo Più Potente boosted formula removes sweat and food stains effortlessly",
         "Ideal for delicates, fine cotton, linen, knit wool, and cashmere",
         "Signature Rooster embossed dosing cap for accurate laundry measurement",
         "Infuses fabrics with sophisticated, long-lasting Italian White Musk scent"
@@ -337,13 +337,13 @@ export const products = [
     italianName: "Sapone da Bucato Lingerie (1.5L)",
     category: "laundry",
     categoryName: "Xà Phòng Giặt Lỏng Chuyên Dụng",
-    volume: "Chai 1.5 L (50 lần giặt)",
+    volume: "Can 1.5L (50 lần giặt)",
     capacity: "1.5L",
     scent: "Hương hoa dịu nhẹ nữ tính",
     origin: "100% Sản xuất và nhập khẩu từ Ý",
     badge: "Chuyên Cho Đồ Lót",
     isFeatured: false,
-    image: "./images/lingerie-laundry.png",
+    image: "./images/lingerie-laundry.webp",
     shortDesc: "Công thức dịu nhẹ bảo vệ sợi vải nhạy cảm, diệt khuẩn tối ưu, dành riêng cho nội y và đồ em bé.",
     tagline: "Kháng khuẩn dịu êm – Bảo vệ đồ lót mỏng manh",
     features: [
@@ -369,7 +369,7 @@ export const products = [
     en: {
       title: "Chanteclair Liquid Laundry Soap - Lingerie & Delicates (1.5L)",
       categoryName: "Specialty Laundry Soap",
-      volume: "1.5 L Bottle (50 Washes)",
+      volume: "1.5L Bottle (50 Washes)",
       scent: "Soft Feminine Floral",
       origin: "100% Made & Imported from Italy",
       badge: "For Lingerie & Silk",
@@ -409,7 +409,7 @@ export const products = [
     origin: "100% Sản xuất và nhập khẩu từ Ý",
     badge: "Sạch Ngay Lần Giặt Đầu",
     isFeatured: true,
-    image: "./images/colli-polsini.png",
+    image: "./images/colli-polsini.webp",
     shortDesc: "Xịt tẩy cổ và tay áo Extra Power (500ml) - sạch vết mồ hôi, mỹ phẩm từ lần giặt đầu.",
     tagline: "«Hiệu quả vượt trội ngay từ lần giặt đầu tiên»",
     features: [
@@ -472,10 +472,10 @@ export const products = [
     volume: "Cục 300 g",
     capacity: "300g",
     scent: "Xà phòng Marseille tự nhiên nguyên bản",
-    origin: "100% Nhập khẩu từ Ý",
+    origin: "100% Sản xuất và nhập khẩu từ Ý",
     badge: "Di Sản Từ Năm 1900",
     isFeatured: false,
-    image: "./images/sapone-marsiglia-cube.png",
+    image: "./images/sapone-marsiglia-cube.webp",
     shortDesc: "Xà phòng cục Marseille truyền thống (300g) - tẩy vết bẩn cứng đầu trên vải trắng & màu.",
     tagline: "Di sản xà phòng Marseille truyền thống Ý",
     features: [
@@ -503,8 +503,8 @@ export const products = [
       categoryName: "Pre-Treatment Solid Soap",
       volume: "300 g Cube",
       scent: "Authentic Natural Marseille Soap",
-      origin: "100% Imported from Italy",
-      badge: "Heritage Dal 1900",
+      origin: "100% Made & Imported from Italy",
+      badge: "Heritage Since 1900",
       shortDesc: "Authentic Marseille laundry soap bar (300g) — removes tough stains on white and colored fabrics naturally.",
       tagline: "Traditional Italian Marseille Soap Heritage",
       features: [
@@ -543,7 +543,7 @@ export const products = [
     origin: "100% Sản xuất và nhập khẩu từ Ý",
     badge: "An Toàn Cho Da Tay",
     isFeatured: true,
-    image: "./images/piatti-arancia.png",
+    image: "./images/piatti-arancia.webp",
     shortDesc: "Tẩy dầu mỡ sâu, an toàn cho da tay (đã kiểm nghiệm da liễu), dùng cho bát đĩa thủy tinh, thép không gỉ, gốm sứ.",
     tagline: "«Rửa sạch kin kít – Mềm mại da tay»",
     features: [
@@ -558,7 +558,7 @@ export const products = [
       "Thép không gỉ (Inox), nồi niêu chảo chiên",
       "Hộp nhựa thực phẩm dầu mỡ"
     ],
-    dirtTypes: ["Dầu mỡ chiên rán bám chặt", "Mảng thức ăn khô bám", "Mùi tanh tanh dầu mỡ"],
+    dirtTypes: ["Dầu mỡ chiên rán bám chặt", "Mảng thức ăn khô bám", "Mùi tanh dầu mỡ"],
     instructions: "Chỉ cần 5ml (khoảng 2 thìa cà phê) cho 5 lít nước hoặc nhỏ vài giọt trực tiếp lên miếng rửa chén tạo bọt, rửa sạch rồi tráng lại với nước.",
     specifications: {
       sku: "CHANTE-DISH-ARAN-500",
@@ -609,7 +609,7 @@ export const products = [
     origin: "100% Sản xuất và nhập khẩu từ Ý",
     badge: "Khử Tanh Hải Sản",
     isFeatured: false,
-    image: "./images/piatti-lime.png",
+    image: "./images/piatti-lime.webp",
     shortDesc: "Công thức kết hợp chanh xanh và gừng giúp khử mùi tanh hải sản tức thì, sạch bong sáng bóng.",
     tagline: "Khử sạch mùi tanh – Sạch bong sáng bóng",
     features: [
@@ -677,7 +677,7 @@ export const products = [
     origin: "100% Sản xuất và nhập khẩu từ Ý",
     badge: "Bảo Vệ Lớp Mạ Crom",
     isFeatured: true,
-    image: "./images/bagno-spray.png",
+    image: "./images/bagno-spray.webp",
     shortDesc: "Xịt phòng tắm siêu sáng bóng Bagno Extra Brillante (625ml): Loại bỏ cặn vôi, xà phòng, bảo vệ lớp mạ crom vòi sen.",
     tagline: "«Sạch cặn canxi – Sáng bóng vòi sen crom»",
     features: [
@@ -743,7 +743,7 @@ export const products = [
     origin: "100% Sản xuất và nhập khẩu từ Ý",
     badge: "Xịt Ngược 360° Đột Phá",
     isFeatured: false,
-    image: "./images/wc-disincrostante.png",
+    image: "./images/wc-disincrostante.webp",
     shortDesc: "Xịt bọt hoạt tính WC Disincrostante Mousse (625ml): Tẩy ố vàng, dùng được cả khi xịt ngược.",
     tagline: "«Xịt ngược 360° – Đánh bay cặn ố vàng WC»",
     features: [
@@ -811,7 +811,7 @@ export const products = [
     origin: "100% Sản xuất và nhập khẩu từ Ý",
     badge: "Không Cần Lau Lại Với Nước",
     isFeatured: true,
-    image: "./images/pavimenti-muschio.png",
+    image: "./images/pavimenti-muschio.webp",
     shortDesc: "Nước Lau Sàn Đa Năng (750ml) - Phiên bản: Hương Xạ Hương Trắng. Sạch bóng nhanh, không cần lau lại với nước, phù hợp gạch gres, đá hoa cương, gốm sứ.",
     tagline: "«Sạch bóng nhanh – Không cần lau lại với nước»",
     features: [
@@ -866,6 +866,13 @@ export const products = [
     }
   }
 ];
+
+export const categories = categoryDefinitions.map((cat) => ({
+  ...cat,
+  count: cat.id === "all"
+    ? products.length
+    : products.filter((p) => p.category === cat.id).length,
+}));
 
 export function getLocalizedProduct(product, language) {
   if (!product) return null;

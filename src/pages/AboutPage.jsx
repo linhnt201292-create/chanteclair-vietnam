@@ -21,10 +21,10 @@ export default function AboutPage({ onOpenContact }) {
           <span className="inline-block bg-red-100 text-[#DC2626] text-xs uppercase font-extrabold px-3 py-1 rounded-full tracking-wider">
             {t('about_header_badge')}
           </span>
-          <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight">
+          <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight">
             {t('about_header_title')}
           </h1>
-          <p className="text-sm sm:text-base text-slate-600 max-w-xl mx-auto">
+          <p className="text-sm sm:text-base text-blue-100 max-w-xl mx-auto">
             {t('about_header_desc')}
           </p>
         </div>

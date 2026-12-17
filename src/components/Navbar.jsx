@@ -1,3 +1,4 @@
+import { Sheet } from '../components/Shopping';
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Phone, Menu, X, Sparkles, Globe } from 'lucide-react';
@@ -16,32 +17,20 @@ export default function Navbar({ onOpenContact }) {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-red-100 shadow-xs">
+    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-100">
       {/* Top Banner Bar: Điểm nhấn Xanh Hải Quân Ý (Royal Blue) với nhãn Đỏ nổi bật */}
-      <div className="bg-[#16387C] text-white text-xs py-2 px-4 border-b border-blue-900">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1.5">
+      <div className="bg-[#16387C] text-white text-xs py-1 px-4 border-b border-blue-900">
+        <div className="max-w-7xl mx-auto flex flex-row items-center justify-between gap-1.5">
           <div className="flex items-center gap-2">
-            <span className="bg-[#DC2626] text-white font-black px-2 py-0.5 rounded text-[10px] uppercase tracking-wider shadow-2xs">
+            <span className="text-white font-semibold px-2 py-0.5 rounded text-[10px] uppercase tracking-wider shadow-2xs">
               {t('topbar_badge')}
             </span>
-            <span className="text-blue-100 font-medium">
+            <span className="hidden md:inline text-blue-100 font-medium">
               {t('topbar_text')}
             </span>
           </div>
 
           <div className="flex items-center gap-3 font-semibold text-white">
-            <div className="flex items-center gap-1.5">
-              <span className="text-blue-200">{t('hotline_label')}</span>
-              <a
-                href={`tel:${companyInfo.hotline.replace(/\./g, '')}`}
-                className="text-[#FFCA08] hover:text-white flex items-center gap-1.5 font-black tracking-wide"
-              >
-                <Phone className="w-3.5 h-3.5 fill-current" />
-                {companyInfo.hotline}
-              </a>
-            </div>
-
-            {/* Language Selector: Tiếng Việt & Tiếng Anh */}
             <div className="flex items-center gap-1.5 pl-3 border-l border-blue-400/40">
               <Globe className="w-3.5 h-3.5 text-blue-300 shrink-0" />
               <div className="inline-flex items-center bg-blue-950/70 rounded-full p-0.5 border border-blue-400/30 text-[10px] sm:text-[11px]">
@@ -77,19 +66,19 @@ export default function Navbar({ onOpenContact }) {
 
       {/* Main Navigation */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20 gap-8">
+        <div className="flex items-center justify-between h-14 lg:h-[72px] gap-2">
 
           {/* 1. Brand Logo on the FAR LEFT */}
-          <Link to="/" className="flex items-center gap-3 group shrink-0">
-            <div className="w-12 h-12 flex items-center justify-center p-0.5 group-hover:scale-105 transition-transform">
+          <Link to="/" className="flex items-center gap-1 sm:gap-3 group shrink-0">
+            <div className="w-9 h-9 sm:w-12 sm:h-12 flex items-center justify-center p-0.5 group-hover:scale-105 transition-transform">
               <img
-                src="./images/logo.png"
+                src="./images/logo.webp"
                 alt="Chanteclair Logo"
                 className="max-h-full max-w-full object-contain"
               />
             </div>
             <div className="flex flex-col">
-              <span className="text-xl sm:text-2xl font-black tracking-tight text-[#DC2626] uppercase group-hover:text-[#B91C1C] transition-colors">
+              <span className="text-lg sm:text-2xl font-black tracking-tight text-[#DC2626] uppercase group-hover:text-[#B91C1C] transition-colors">
                 CHANTECLAIR
               </span>
               <span className="text-[10px] font-bold text-[#16387C] tracking-widest uppercase">
@@ -99,10 +88,10 @@ export default function Navbar({ onOpenContact }) {
           </Link>
 
           {/* 2. Streamlined Navigation Links: Đỏ chủ đạo với gạch chân đỏ */}
-          <nav className="hidden lg:flex items-center space-x-8 xl:space-x-12">
+          <nav className="hidden lg:flex items-center space-x-6 xl:space-x-10">
             <Link
               to="/"
-              className={`text-sm uppercase tracking-wider font-bold transition-colors whitespace-nowrap py-2 relative ${isActive('/') ? 'text-[#DC2626]' : 'text-slate-700 hover:text-[#DC2626]'
+              className={`text-[15px] font-semibold transition-colors whitespace-nowrap py-2 relative ${isActive('/') ? 'text-[#DC2626]' : 'text-slate-700 hover:text-[#DC2626]'
                 }`}
             >
               {t('nav_home')}
@@ -112,7 +101,7 @@ export default function Navbar({ onOpenContact }) {
             </Link>
             <Link
               to="/store"
-              className={`text-sm uppercase tracking-wider font-bold transition-colors whitespace-nowrap py-2 relative ${isActive('/store') ? 'text-[#DC2626]' : 'text-slate-700 hover:text-[#DC2626]'
+              className={`text-[15px] font-semibold transition-colors whitespace-nowrap py-2 relative ${isActive('/store') ? 'text-[#DC2626]' : 'text-slate-700 hover:text-[#DC2626]'
                 }`}
             >
               {t('nav_store')}
@@ -122,7 +111,7 @@ export default function Navbar({ onOpenContact }) {
             </Link>
             <Link
               to="/about"
-              className={`text-sm uppercase tracking-wider font-bold transition-colors whitespace-nowrap py-2 relative ${isActive('/about') ? 'text-[#DC2626]' : 'text-slate-700 hover:text-[#DC2626]'
+              className={`text-[15px] font-semibold transition-colors whitespace-nowrap py-2 relative ${isActive('/about') ? 'text-[#DC2626]' : 'text-slate-700 hover:text-[#DC2626]'
                 }`}
             >
               {t('nav_about')}
@@ -132,7 +121,7 @@ export default function Navbar({ onOpenContact }) {
             </Link>
             <Link
               to="/contact"
-              className={`text-sm uppercase tracking-wider font-bold transition-colors whitespace-nowrap py-2 relative ${isActive('/contact') ? 'text-[#DC2626]' : 'text-slate-700 hover:text-[#DC2626]'
+              className={`text-[15px] font-semibold transition-colors whitespace-nowrap py-2 relative ${isActive('/contact') ? 'text-[#DC2626]' : 'text-slate-700 hover:text-[#DC2626]'
                 }`}
             >
               {t('nav_contact')}
@@ -147,10 +136,10 @@ export default function Navbar({ onOpenContact }) {
             <button
               onClick={() => onOpenContact()}
               className="flex items-center gap-2 bg-[#DC2626] hover:bg-[#B91C1C] text-white px-6 py-2.5 rounded-full text-xs font-bold shadow-md shadow-red-500/25 transition-all hover:shadow-lg hover:-translate-y-0.5 whitespace-nowrap"
-              title="Bấm để xem số điện thoại đặt hàng"
+              title={language === 'en' ? 'Order by phone' : 'Gọi đặt hàng'}
             >
-              <Phone className="w-3.5 h-3.5 fill-white animate-pulse" />
-              <span>Hotline: {companyInfo.hotline}</span>
+              <Phone className="w-3.5 h-3.5 fill-white" />
+              <span>{companyInfo.hotline}</span>
             </button>
           </div>
 
@@ -164,7 +153,7 @@ export default function Navbar({ onOpenContact }) {
               <Phone className="w-5 h-5 fill-[#DC2626]" />
             </button>
             <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label="Menu" aria-expanded={mobileMenuOpen} onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="p-2 text-slate-700 hover:bg-slate-100 rounded-lg"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -176,7 +165,7 @@ export default function Navbar({ onOpenContact }) {
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-white border-b border-red-100 px-4 py-5 space-y-3 shadow-xl animate-fadeIn">
+        <Sheet side title="Chanteclair" close={() => setMobileMenuOpen(false)}>
           <nav className="flex flex-col space-y-2 text-sm font-bold text-slate-800">
             <Link
               to="/"
@@ -220,7 +209,7 @@ export default function Navbar({ onOpenContact }) {
               <span>{language === 'en' ? 'Call Order Hotline:' : 'Gọi Hotline Đặt Hàng:'} {companyInfo.hotline}</span>
             </button>
           </div>
-        </div>
+        </Sheet>
       )}
     </header>
   );

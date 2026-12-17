@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Phone, Mail, MapPin, ArrowUp } from 'lucide-react';
+import { Phone, Mail, MapPin } from 'lucide-react';
 import { companyInfo } from '../data/company';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -8,22 +8,18 @@ export default function Footer() {
   const { t, language } = useLanguage();
   const isEn = language === 'en';
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   return (
-    <footer className="bg-[#180508] text-slate-300 pt-16 pb-12 border-t-4 border-[#DC2626]">
+    <footer className="bg-[#102950] text-slate-300 pt-16 pb-12 border-t-4 border-[#DC2626]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Main Footer Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-red-950">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-7 pb-10 border-b border-white/20">
           
           {/* Col 1: Brand Info */}
           <div className="lg:col-span-4 space-y-4">
             <Link to="/" className="flex items-center gap-3">
               <div className="w-12 h-12 bg-white rounded-xl p-1 flex items-center justify-center shadow-md">
-                <img src="./images/logo.png" alt="Chanteclair Logo" className="max-h-full max-w-full object-contain" />
+                <img loading="lazy" src="./images/logo.webp" alt="Chanteclair Logo" className="max-h-full max-w-full object-contain" />
               </div>
               <div>
                 <span className="text-xl font-black text-white tracking-wide uppercase">
@@ -39,7 +35,7 @@ export default function Footer() {
               {t('footer_desc')}
             </p>
 
-            <div className="pt-2 text-xs space-y-1.5 text-red-200/80">
+            <div className="pt-2 text-xs space-y-1.5 text-blue-100">
               <p>{t('footer_check1')}</p>
               <p>{t('footer_check2')}</p>
             </div>
@@ -97,12 +93,12 @@ export default function Footer() {
               </li>
               <li>
                 <Link to="/store?category=dish" className="hover:text-white transition-colors">
-                  {isEn ? 'Concentrated Dishwashing (Piatti)' : 'Nước Rửa Chén Cam Quýt (Piatti Limone)'}
+                  {isEn ? 'Dishwashing liquids' : 'Nước rửa chén'}
                 </Link>
               </li>
               <li>
                 <Link to="/store?category=floor" className="hover:text-white transition-colors">
-                  {isEn ? 'Multi-Surface Floor Cleaner (Pavimenti)' : 'Nước Lau Sàn Bách Dụng (Pavimenti)'}
+                  {isEn ? 'Multi-surface floor cleaner' : 'Nước lau sàn đa năng'}
                 </Link>
               </li>
             </ul>
@@ -116,20 +112,16 @@ export default function Footer() {
             
             <div className="bg-white/5 p-4 rounded-2xl border border-white/10 space-y-2 text-xs">
               <div>
-                <span className="text-red-200/80 block text-[11px]">{t('footer_hotline_main')}</span>
-                <a 
-                  href={`tel:${companyInfo.hotline.replace(/\./g, '')}`} 
+                <span className="text-blue-100 block text-[11px]">{t('footer_hotline_main')}</span>
+                <a
+                  href={`tel:${companyInfo.hotline.replace(/[\s.]/g, '')}`}
                   className="text-xl font-black text-[#FEF08A] hover:underline"
                 >
                   {companyInfo.hotline}
                 </a>
               </div>
               <div>
-                <span className="text-red-200/80 block text-[11px]">{t('footer_hotline_sub')}</span>
-                <span className="font-semibold text-white">{companyInfo.hotlineSecondary}</span>
-              </div>
-              <div>
-                <span className="text-red-200/80 block text-[11px]">{t('footer_zalo')}</span>
+                <span className="text-blue-100 block text-[11px]">{t('footer_zalo')}</span>
                 <a 
                   href={`https://zalo.me/${companyInfo.zalo}`} 
                   target="_blank" 
@@ -140,25 +132,33 @@ export default function Footer() {
                 </a>
               </div>
               <div>
-                <span className="text-red-200/80 block text-[11px]">{t('footer_email')}</span>
-                <span className="text-white">{companyInfo.email}</span>
+                <span className="text-blue-100 block text-[11px]">{t('footer_email')}</span>
+                <a className="text-white hover:underline" href={`mailto:${companyInfo.email}`}>{companyInfo.email}</a>
               </div>
             </div>
           </div>
 
         </div>
 
+        <address className="pt-6 text-sm not-italic leading-relaxed">
+          <div className="font-bold text-white">{companyInfo.legalName}</div>
+          <div>{isEn ? 'Tax ID' : 'Mã số thuế'} {companyInfo.taxId}</div>
+          {isEn ? companyInfo.addressEn : companyInfo.address}
+        </address>
         {/* Bottom bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-red-200/60">
           <p>{t('footer_copyright')}</p>
-          
-          <button
-            onClick={scrollToTop}
-            className="flex items-center gap-1.5 text-red-200/80 hover:text-white transition-colors"
-          >
-            <span>{t('footer_back_to_top')}</span>
-            <ArrowUp className="w-3.5 h-3.5" />
-          </button>
+          <p>
+            {isEn ? 'Website developed by ' : 'Website được phát triển bởi '}
+            <a
+              href="https://onecx.vn"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-blue-100 hover:text-white hover:underline font-medium transition-colors"
+            >
+              onecx.vn
+            </a>
+          </p>
         </div>
 
       </div>

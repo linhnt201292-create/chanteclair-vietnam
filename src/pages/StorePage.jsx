@@ -1,22 +1,31 @@
+import { Sheet, Compare } from '../components/Shopping';
 import React, { useState, useMemo, useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { 
-  Search, Star, Phone, ChevronRight 
+  Search, Star, Phone, ChevronRight, X 
 } from 'lucide-react';
-import { products, getLocalizedProduct, getLocalizedCategories } from '../data/products';
+import { categories, products, getLocalizedProduct, getLocalizedCategories } from '../data/products';
 import { companyInfo } from '../data/company';
 import { useLanguage } from '../context/LanguageContext';
+
+function normalize(value) {
+  return value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, ' ').trim();
+}
 
 export default function StorePage({ onOpenContact }) {
   const { t, language } = useLanguage();
   const isEn = language === 'en';
 
   const [searchParams, setSearchParams] = useSearchParams();
-  const categoryParam = searchParams.get('category') || 'all';
+  const rawCategoryParam = searchParams.get('category') || 'all';
+  const categoryParam = categories.some((c) => c.id === rawCategoryParam) ? rawCategoryParam : 'all';
 
   const [selectedCategory, setSelectedCategory] = useState(categoryParam);
   const [selectedCapacity, setSelectedCapacity] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [compared, setCompared] = useState([]);
+  const [showCompare, setShowCompare] = useState(false);
   const [sortBy, setSortBy] = useState('default');
 
   useEffect(() => {
@@ -25,12 +34,13 @@ export default function StorePage({ onOpenContact }) {
 
   const handleCategoryChange = (catId) => {
     setSelectedCategory(catId);
+    const next = new URLSearchParams(searchParams);
     if (catId === 'all') {
-      searchParams.delete('category');
+      next.delete('category');
     } else {
-      searchParams.set('category', catId);
+      next.set('category', catId);
     }
-    setSearchParams(searchParams);
+    setSearchParams(next);
   };
 
   const capacities = ['all', '600ml', '625ml', '1.5L', '500ml', '750ml', '300g'];
@@ -40,6 +50,7 @@ export default function StorePage({ onOpenContact }) {
     [language]
   );
 
+  const words = useMemo(() => normalize(searchQuery).split(' ').filter(Boolean), [searchQuery]);
   const filteredProducts = useMemo(() => {
     let list = products
       .map((raw) => ({ raw, localized: getLocalizedProduct(raw, language) }))
@@ -48,74 +59,45 @@ export default function StorePage({ onOpenContact }) {
         const matchCap =
           selectedCapacity === 'all' ||
           localized.capacity.toLowerCase() === selectedCapacity.toLowerCase();
-        const q = searchQuery.toLowerCase().trim();
-        const matchSearch =
-          !q ||
-          localized.title.toLowerCase().includes(q) ||
-          localized.shortDesc.toLowerCase().includes(q) ||
-          localized.italianName.toLowerCase().includes(q) ||
-          localized.categoryName.toLowerCase().includes(q) ||
-          localized.surfaces.some((s) => s.toLowerCase().includes(q)) ||
-          raw.title.toLowerCase().includes(q);
+        const spacedCapacity = localized.capacity.replace(/(\d)([a-z])/gi, '$1 $2');
+        const text = normalize([
+          localized.title, localized.shortDesc, localized.italianName,
+          localized.categoryName, localized.volume, localized.scent,
+          ...localized.surfaces, raw.title, raw.volume, raw.scent,
+          localized.capacity, spacedCapacity
+        ].filter(Boolean).join(' '));
+        const tokens = text.split(' ');
+        const matchSearch = words.every(word => tokens.some(token => token.startsWith(word)));
         return matchCat && matchCap && matchSearch;
       })
       .map(({ localized }) => localized);
 
     if (sortBy === 'name-asc') {
-      list.sort((a, b) => a.title.localeCompare(b.title));
+      list.sort((a, b) => a.title.localeCompare(b.title, language));
     } else if (sortBy === 'name-desc') {
-      list.sort((a, b) => b.title.localeCompare(a.title));
+      list.sort((a, b) => b.title.localeCompare(a.title, language));
     }
 
     return list;
-  }, [selectedCategory, selectedCapacity, searchQuery, sortBy, language]);
+  }, [selectedCategory, selectedCapacity, words, sortBy, language]);
 
   const bestSellers = useMemo(
     () => products.filter((p) => p.isFeatured).slice(0, 3).map((p) => getLocalizedProduct(p, language)),
     [language]
   );
 
-  return (
-    <div className="bg-[#F8F9FA] min-h-screen py-10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Breadcrumbs */}
-        <div className="flex items-center gap-2 text-xs text-slate-500 mb-8">
-          <Link to="/" className="hover:text-slate-900">{t('store_breadcrumb_home')}</Link>
-          <ChevronRight className="w-3.5 h-3.5" />
-          <span className="text-slate-900 font-semibold">{t('store_breadcrumb_all')}</span>
-          {selectedCategory !== 'all' && (
-            <>
-              <ChevronRight className="w-3.5 h-3.5" />
-              <span className="text-[#D9232E] font-semibold">
-                {localizedCategories.find((c) => c.id === selectedCategory)?.name}
-              </span>
-            </>
-          )}
-        </div>
+  const comparedProducts = useMemo(
+    () => compared.map((id) => getLocalizedProduct(products.find((p) => p.id === id), language)).filter(Boolean),
+    [compared, language]
+  );
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          
-          {/* LEFT SIDEBAR */}
-          <aside className="lg:col-span-3 space-y-8 bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-            
-            {/* Search widget */}
-            <div>
-              <h4 className="text-xs uppercase font-extrabold tracking-widest text-[#D9232E] mb-3">
-                {t('store_search_title')}
-              </h4>
-              <div className="relative">
-                <input
-                  type="text"
-                  placeholder={t('store_search_placeholder')}
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#D9232E]"
-                />
-                <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-              </div>
-            </div>
+  const activeCategoryName = localizedCategories.find((c) => c.id === selectedCategory)?.name;
+  const activeFilterParts = [
+    selectedCategory !== 'all' ? activeCategoryName : '',
+    selectedCapacity !== 'all' ? selectedCapacity : '',
+  ].filter(Boolean);
 
+  const filters = (<>
             {/* Filter by Category */}
             <div>
               <h4 className="text-xs uppercase font-extrabold tracking-widest text-slate-900 mb-3 pb-2 border-b border-slate-100">
@@ -162,6 +144,74 @@ export default function StorePage({ onOpenContact }) {
               </div>
             </div>
 
+  </>);
+
+  return (
+    <div className="store-view bg-[#F8F9FA] min-h-screen py-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        {/* Breadcrumbs */}
+        <div className="flex items-center gap-2 text-xs text-slate-500 mb-8">
+          <Link to="/" className="hover:text-slate-900">{t('store_breadcrumb_home')}</Link>
+          <ChevronRight className="w-3.5 h-3.5" />
+          {selectedCategory !== 'all' ? (
+            <>
+              <button
+                type="button"
+                onClick={() => handleCategoryChange('all')}
+                className="hover:text-slate-900 transition-colors"
+              >
+                {t('store_breadcrumb_all')}
+              </button>
+              <ChevronRight className="w-3.5 h-3.5" />
+              <span className="text-[#D9232E] font-semibold">
+                {activeCategoryName}
+              </span>
+            </>
+          ) : (
+            <span className="text-slate-900 font-semibold">{t('store_breadcrumb_all')}</span>
+          )}
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+          {/* LEFT SIDEBAR */}
+          <aside className="store-tools lg:col-span-3 lg:sticky lg:top-28 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto lg:space-y-8 bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+
+            {/* Search widget */}
+            <div>
+              <h4 className="text-xs uppercase font-extrabold tracking-widest text-[#D9232E] mb-3">
+                {t('store_search_title')}
+              </h4>
+              <div className="relative">
+                <input
+                  type="search" aria-label={t('store_search_title')}
+                  placeholder={t('store_search_placeholder')}
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="w-full pl-9 pr-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#D9232E]"
+                />
+                <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              </div>
+            </div>
+
+            <div className="hidden lg:block space-y-6">{filters}</div>
+            {filtersOpen && <Sheet title={isEn ? 'Filters' : 'Bộ lọc'} close={() => setFiltersOpen(false)}>
+              <div className="mobile-filters space-y-4">{filters}</div>
+              <div className="flex gap-3 mt-4">
+                <button
+                  type="button"
+                  className="px-4 py-3 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition-colors"
+                  onClick={() => { handleCategoryChange('all'); setSelectedCapacity('all'); setSearchQuery(''); }}
+                >
+                  {isEn ? 'Clear all' : 'Xóa lọc'}
+                </button>
+                <button className="flex-1 rounded-xl py-3 text-white bg-red-600 font-bold" onClick={() => setFiltersOpen(false)}>
+                  {isEn ? 'Show results' : 'Xem kết quả'} ({filteredProducts.length})
+                </button>
+              </div>
+            </Sheet>}
+            <div className="hidden lg:block space-y-6">
             {/* Sidebar Best Sellers Widget */}
             <div className="pt-2">
               <h4 className="text-xs uppercase font-extrabold tracking-widest text-slate-900 mb-4 pb-2 border-b border-slate-100">
@@ -175,10 +225,10 @@ export default function StorePage({ onOpenContact }) {
                     className="flex items-center gap-3 group"
                   >
                     <div className="w-14 h-16 bg-slate-50 border border-slate-100 rounded-md p-1 flex items-center justify-center shrink-0">
-                      <img src={item.image} alt={item.title} className="max-h-full max-w-full object-contain" />
+                      <img loading="lazy" src={item.image} alt={item.title} className="max-h-full max-w-full object-contain" />
                     </div>
                     <div className="min-w-0">
-                      <h5 className="text-xs font-bold text-slate-800 group-hover:text-[#D9232E] line-clamp-1">
+                      <h5 className="text-xs font-bold text-slate-800 group-hover:text-[#D9232E] line-clamp-2">
                         {item.title}
                       </h5>
                       <div className="flex items-center gap-0.5 my-0.5">
@@ -209,10 +259,14 @@ export default function StorePage({ onOpenContact }) {
               </button>
             </div>
 
+            </div>
+            <button className="lg:hidden bg-blue-950 text-white px-3 rounded-xl text-sm font-bold whitespace-nowrap" onClick={() => setFiltersOpen(true)}>
+              {isEn ? 'Filter' : 'Bộ lọc'}{activeFilterParts.length > 0 && ' · ' + activeFilterParts.join(' · ')}
+            </button>
           </aside>
 
           {/* RIGHT PRODUCT CATALOG AREA */}
-          <main className="lg:col-span-9 space-y-6">
+          <div className="store-results min-w-0 lg:col-span-9 space-y-6">
             
             {/* Catalog Top Header Bar */}
             <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -244,13 +298,40 @@ export default function StorePage({ onOpenContact }) {
               </div>
             </div>
 
+            {compared.length > 0 && <div className="comparison-bar">
+              <button type="button" onClick={() => setCompared([])}>{isEn ? 'Clear' : 'Bỏ chọn'}</button>
+              <div className="flex items-center gap-2 flex-1 min-w-0 justify-center flex-wrap">
+                <span className="text-xs font-bold bg-white/15 px-2 py-0.5 rounded-full">
+                  {comparedProducts.length}/2
+                </span>
+                {comparedProducts.map((item) => (
+                  <span key={item.id} className="inline-flex items-center gap-1.5 bg-white/10 text-white text-xs px-2 py-1 rounded-lg max-w-[190px]">
+                    <img src={item.image} alt="" className="w-4 h-4 object-contain bg-white rounded-xs shrink-0" />
+                    <span className="truncate">{item.title}</span>
+                    <button
+                      type="button"
+                      aria-label={(isEn ? 'Remove ' : 'Bỏ ') + item.title}
+                      onClick={() => setCompared((prev) => prev.filter((id) => id !== item.id))}
+                      className="p-0.5 hover:text-red-200 shrink-0"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  </span>
+                ))}
+              </div>
+              <button type="button" className="comparison-cta" disabled={compared.length !== 2} onClick={() => setShowCompare(true)}>
+                {compared.length === 2 ? (isEn ? 'Compare now' : 'So sánh ngay') : (isEn ? 'Choose 1 more' : 'Chọn thêm 1 sản phẩm')}
+              </button>
+            </div>}
+            {showCompare && <Compare close={() => setShowCompare(false)} onOpenContact={onOpenContact}
+              items={comparedProducts}/>}
             {/* Products Grid */}
             {filteredProducts.length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="product-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {filteredProducts.map((p) => (
                   <div
                     key={p.id}
-                    className="bg-white rounded-xl border border-slate-200 p-5 flex flex-col justify-between hover:shadow-xl hover:border-red-300 transition-all duration-300 group"
+                    className="catalog-card group"
                   >
                     <div>
                       {/* Image Box with Non-overlapping Top Badge */}
@@ -263,7 +344,7 @@ export default function StorePage({ onOpenContact }) {
                           )}
                         </div>
                         <div className="flex-1 min-h-0 flex items-center justify-center p-1">
-                          <img
+                          <img loading="lazy"
                             src={p.image}
                             alt={p.title}
                             className="max-h-full max-w-full mx-auto object-contain group-hover:scale-105 transition-transform duration-300"
@@ -272,13 +353,13 @@ export default function StorePage({ onOpenContact }) {
                       </Link>
 
                       {/* Category */}
-                      <span className="text-[11px] uppercase tracking-wider text-[#16387C] font-bold block mb-1">
+                      <span className="text-[11px] uppercase tracking-wider text-[#16387C] font-bold hidden sm:block mb-1">
                         {p.categoryName}
                       </span>
 
                       {/* Title */}
                       <Link to={`/product/${p.id}`}>
-                        <h3 className="text-sm font-bold text-slate-900 group-hover:text-[#D9232E] transition-colors line-clamp-2 leading-snug">
+                        <h3 className="text-sm font-bold text-slate-900 group-hover:text-[#D9232E] transition-colors leading-snug">
                           {p.title}
                         </h3>
                       </Link>
@@ -293,10 +374,16 @@ export default function StorePage({ onOpenContact }) {
 
                       {/* Specs */}
                       <p className="text-xs text-slate-500 mb-4">
-                        {isEn ? 'Capacity:' : 'Dung tích:'} <strong className="text-slate-800">{p.capacity}</strong> • {p.origin}
+                        {isEn ? 'Capacity:' : 'Dung tích:'} <strong className="text-slate-800">{p.capacity}</strong><span className="hidden sm:inline"> • {p.origin}</span>
                       </p>
                     </div>
 
+                    <label className="mt-auto flex gap-2 items-center text-sm py-3 text-blue-950 cursor-pointer">
+                      <input type="checkbox" className="w-4 h-4" checked={compared.includes(p.id)}
+                        disabled={compared.length === 2 && !compared.includes(p.id)}
+                        onChange={e => setCompared(e.target.checked ? [...compared,p.id] : compared.filter(id => id !== p.id))}/>
+                      {isEn ? 'Compare' : 'So sánh'}
+                    </label>
                     {/* Nút Đỏ */}
                     <div className="pt-3 border-t border-slate-100 flex flex-col gap-2">
                       <button
@@ -317,6 +404,31 @@ export default function StorePage({ onOpenContact }) {
 
                   </div>
                 ))}
+                {filteredProducts.length > 1 && filteredProducts.length % 3 === 1 && (
+                  <div className="hidden lg:flex lg:col-span-2 flex-col justify-center bg-white border border-slate-200 rounded-[18px] p-8 text-left space-y-4">
+                    <span className="text-xs font-extrabold uppercase tracking-widest text-[#D9232E]">
+                      {isEn ? 'Direct Consultation & Wholesale' : 'Tư vấn trực tiếp & Giá sỉ'}
+                    </span>
+                    <h3 className="text-xl font-bold text-[#102f64]">
+                      {isEn ? 'Need help picking the right Chanteclair cleaner?' : 'Cần tư vấn chọn đúng dòng Chanteclair cho gia đình hoặc đại lý?'}
+                    </h3>
+                    <p className="text-sm text-slate-600 leading-relaxed">
+                      {isEn
+                        ? 'Contact our team directly for surface-specific recommendations, retail orders, or nationwide distributor pricing.'
+                        : 'Liên hệ đội ngũ Chanteclair Việt Nam để được tư vấn theo từng bề mặt vết bẩn, đặt hàng nhanh hoặc nhận chính sách chiết khấu đại lý.'}
+                    </p>
+                    <div>
+                      <button
+                        type="button"
+                        onClick={() => onOpenContact()}
+                        className="inline-flex items-center gap-2 bg-[#D9232E] hover:bg-[#102f64] text-white text-sm font-bold px-6 py-3 rounded-full transition-colors shadow-sm"
+                      >
+                        <Phone className="w-4 h-4 fill-white" />
+                        <span>{isEn ? `Hotline: ${companyInfo.hotline}` : `Tư vấn ngay: ${companyInfo.hotline}`}</span>
+                      </button>
+                    </div>
+                  </div>
+                )}
               </div>
             ) : (
               <div className="bg-white p-12 text-center rounded-xl border border-slate-200">
@@ -336,7 +448,7 @@ export default function StorePage({ onOpenContact }) {
               </div>
             )}
 
-          </main>
+          </div>
 
         </div>
 

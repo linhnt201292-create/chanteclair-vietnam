@@ -2,7 +2,7 @@ import React from 'react';
 import { Globe2, ShieldCheck, Zap, Sparkles } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
-export default function IdentityCardSection() {
+export default function IdentityCardSection({ compact = false }) {
   const { t, language } = useLanguage();
 
   const isEn = language === 'en';
@@ -27,12 +27,12 @@ export default function IdentityCardSection() {
     <section className="py-16 sm:py-20 bg-white border-b border-red-100 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         
-        {/* Main Red Brand Card matching Slide */}
+        {!compact && (
         <div className="relative rounded-3xl overflow-hidden shadow-2xl bg-gradient-to-br from-[#DC2626] via-[#B91C1C] to-[#991B1B] text-white p-6 sm:p-12 border-4 border-red-500/20">
           
           {/* Subtle Background Rooster watermark */}
           <div className="absolute right-0 bottom-0 opacity-10 pointer-events-none transform translate-x-12 translate-y-12">
-            <img src="./images/logo.png" alt="" className="w-96 h-96 object-contain" />
+            <img loading="lazy" src="./images/logo.webp" alt="" className="w-96 h-96 object-contain" />
           </div>
 
           <div className="relative z-10 space-y-8">
@@ -63,9 +63,9 @@ export default function IdentityCardSection() {
               {/* Left Rooster Circular Emblem */}
               <div className="lg:col-span-5 flex flex-col items-center justify-center text-center p-6 bg-white/10 backdrop-blur-sm rounded-3xl border border-white/20 shadow-inner">
                 <div className="w-40 h-40 sm:w-48 sm:h-48 rounded-full bg-white p-4 shadow-2xl flex items-center justify-center transform hover:rotate-3 transition-transform duration-500">
-                  <img
-                    src="./images/logo.png"
-                    alt="Chanteclair Rooster Official Emblem"
+                  <img loading="lazy"
+                    src="./images/logo.webp"
+                    alt={isEn ? 'Chanteclair rooster emblem' : 'Biểu tượng gà trống Chanteclair'}
                     className="w-full h-full object-contain filter drop-shadow"
                   />
                 </div>
@@ -135,12 +135,11 @@ export default function IdentityCardSection() {
           </div>
         </div>
 
+        )}
+
         {/* Running Flags Strip (Ảnh cờ chạy liên tục) */}
         <div className="space-y-4">
           <div className="text-center space-y-1.5">
-            <span className="text-xs uppercase font-extrabold tracking-widest text-[#DC2626] bg-red-50 px-3 py-1 rounded-full inline-block">
-              {t('marquee_badge')}
-            </span>
             <h3 className="text-lg sm:text-2xl font-black text-slate-900 uppercase">
               {t('marquee_title')}
             </h3>
@@ -163,7 +162,7 @@ export default function IdentityCardSection() {
                   className="flex items-center gap-3.5 bg-white px-5 py-3 rounded-2xl shadow-sm border border-slate-200 hover:border-red-300 hover:shadow-md transition-all shrink-0 cursor-default"
                 >
                   <div className="w-12 h-8 rounded-md overflow-hidden shadow-sm border border-slate-200 shrink-0 flex items-center justify-center bg-slate-100">
-                    <img
+                    <img loading="lazy"
                       src={c.flag}
                       alt={c.name}
                       className="w-full h-full object-cover"
