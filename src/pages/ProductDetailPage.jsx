@@ -116,7 +116,7 @@ export default function ProductDetailPage({ onOpenContact }) {
               </div>
             </div>
 
-            {/* Prominent Hotline Order Action Box (Classic Layout + Shopee Mall & TikTok Shop) */}
+            {/* Prominent Hotline Order Action Box (Classic Layout + Shopee & TikTok Shop) */}
             <div className="bg-[#FFF5F5] border-2 border-red-200 rounded-2xl p-5 space-y-3">
               <span className="text-xs uppercase font-extrabold text-[#DC2626] block tracking-wider">
                 {isEn ? 'Order & Wholesale / Retail Inquiries:' : 'Đặt mua & Tư vấn báo giá sỉ/lẻ:'}
@@ -150,7 +150,7 @@ export default function ProductDetailPage({ onOpenContact }) {
                   className="flex items-center justify-center gap-1.5 bg-[#EE4D2D] hover:bg-[#d43f20] text-white text-xs font-bold uppercase tracking-wider py-3 px-3 rounded-xl shadow-sm transition-colors"
                 >
                   <ShoppingBag className="w-3.5 h-3.5" />
-                  <span>Shopee Mall</span>
+                  <span>Shopee</span>
                   <ExternalLink className="w-3 h-3 opacity-80" />
                 </a>
                 <a

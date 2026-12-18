@@ -26,15 +26,15 @@ export default function ContactPage() {
     <div className="bg-white min-h-screen">
       
       {/* 1. Header Banner */}
-      <section className="relative bg-gradient-to-r from-red-50 via-white to-blue-50 text-slate-900 py-9 lg:py-20 text-center border-b border-red-100">
-        <div className="max-w-4xl mx-auto px-4 relative z-10 space-y-3">
-          <span className="inline-block bg-red-100 text-[#D9232E] text-xs uppercase font-extrabold px-3 py-1 rounded-full tracking-wider">
+      <section className="relative bg-gradient-to-r from-red-50 via-white to-blue-50 text-slate-900 pt-12 pb-16 sm:pt-16 sm:pb-24 text-center border-b border-red-100">
+        <div className="max-w-4xl mx-auto px-4 relative z-10 flex flex-col items-center gap-5 sm:gap-6">
+          <span className="inline-block bg-red-100 text-[#D9232E] text-xs uppercase font-extrabold px-3.5 py-1.5 rounded-full tracking-wider mb-4 sm:mb-6">
             {isEn ? 'Have Questions? We Are Always Here To Help.' : 'Bạn Có Thắc Mắc? Chúng Tôi Luôn Sẵn Sàng Hỗ Trợ.'}
           </span>
-          <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight uppercase">
+          <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight uppercase leading-tight">
             {isEn ? 'Contact Us' : 'Liên Hệ Với Chúng Tôi'}
           </h1>
-          <p className="text-sm sm:text-base text-blue-100 max-w-xl mx-auto">
+          <p className="text-sm sm:text-base text-blue-100 max-w-xl mx-auto leading-relaxed">
             {isEn 
               ? 'For retail purchases, bulk hotel & restaurant supply, or official dealership inquiries, please reach out to us.' 
               : 'Quý khách có nhu cầu mua lẻ, đặt mua số lượng lớn cho nhà hàng, khách sạn hoặc đăng ký đại lý phân phối vui lòng kết nối ngay.'}
@@ -157,7 +157,7 @@ export default function ContactPage() {
                     className="flex items-center justify-center gap-1.5 bg-[#EE4D2D] hover:bg-[#d43f20] text-white font-bold text-xs uppercase tracking-wider py-2.5 px-3 rounded-xl shadow-sm transition-colors"
                   >
                     <ShoppingBag className="w-3.5 h-3.5" />
-                    <span>Shopee Mall</span>
+                    <span>Shopee</span>
                     <ExternalLink className="w-3 h-3 opacity-80" />
                   </a>
                   <a

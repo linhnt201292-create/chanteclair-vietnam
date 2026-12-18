@@ -27,8 +27,8 @@ export default function FloatingContact() {
         target="_blank"
         rel="noopener noreferrer"
         className="dock-shopee"
-        aria-label="Shopee Mall"
-        title="Shopee Mall Chanteclair"
+        aria-label="Shopee"
+        title="Shopee Chanteclair"
       >
         <svg viewBox="0 0 24 24" className="w-4 h-4 shrink-0 fill-none stroke-current" strokeWidth="2" aria-hidden="true">
           <path d="M5 8h14l-1.2 12.2A1.8 1.8 0 0 1 16 22H8a1.8 1.8 0 0 1-1.8-1.8L5 8Z" />

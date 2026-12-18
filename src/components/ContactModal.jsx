@@ -167,7 +167,7 @@ export default function ContactModal({ isOpen, onClose, selectedProduct }) {
                 className="flex items-center justify-center gap-1.5 bg-[#EE4D2D] hover:bg-[#d43f20] text-white py-2.5 px-3 rounded-xl font-bold text-xs uppercase tracking-wider shadow-sm transition-all"
               >
                 <ShoppingBag className="w-3.5 h-3.5" />
-                <span>Shopee Mall</span>
+                <span>Shopee</span>
                 <ExternalLink className="w-3 h-3 opacity-80" />
               </a>
 
@@ -183,8 +183,8 @@ export default function ContactModal({ isOpen, onClose, selectedProduct }) {
             </div>
             <p className="text-[10px] text-center text-slate-400">
               {isEn
-                ? '*Official Shopee Mall & TikTok Shop with shipping vouchers'
-                : '*Gian hàng Shopee Mall và TikTok Shop chính hãng với đầy đủ mã giảm giá vận chuyển'}
+                ? '*Official Shopee & TikTok Shop with shipping vouchers'
+                : '*Gian hàng Shopee và TikTok Shop chính hãng với đầy đủ mã giảm giá vận chuyển'}
             </p>
           </div>
 

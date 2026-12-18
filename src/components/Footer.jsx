@@ -141,7 +141,7 @@ export default function Footer() {
                     rel="noopener noreferrer"
                     className="flex items-center justify-center bg-[#EE4D2D] hover:bg-[#d43f20] text-white font-bold py-2 px-2 rounded-lg text-[11px] transition-colors uppercase tracking-wide"
                   >
-                    Shopee Mall
+                    Shopee
                   </a>
                   <a
                     href={companyInfo.tiktokShopUrl}

@@ -314,8 +314,8 @@ export default function HomePage({ onOpenContact }) {
 
       {/* 5. SPECIAL BANNER */}
       <section className="relative py-16 bg-gradient-to-r from-[#DC2626] via-[#B91C1C] to-[#991B1B] text-white overflow-hidden shadow-inner">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-4">
-          <span className="inline-block bg-black/25 text-[#FEF08A] text-xs font-extrabold uppercase tracking-widest px-3.5 py-1 rounded-full">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-5">
+          <span className="inline-block bg-black/25 text-[#FEF08A] text-xs font-extrabold uppercase tracking-widest px-3.5 py-1 rounded-full mb-1">
             {t('special_badge')}
           </span>
           <h2 className="text-2xl sm:text-4xl font-black max-w-2xl mx-auto leading-tight text-white uppercase">

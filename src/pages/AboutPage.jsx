@@ -16,15 +16,15 @@ export default function AboutPage({ onOpenContact }) {
     <div className="bg-white min-h-screen">
 
       {/* 1. Header Banner */}
-      <section className="relative bg-gradient-to-r from-red-50 via-white to-blue-50 text-slate-900 py-20 text-center border-b border-red-100">
-        <div className="max-w-4xl mx-auto px-4 relative z-10 space-y-3">
-          <span className="inline-block bg-red-100 text-[#DC2626] text-xs uppercase font-extrabold px-3 py-1 rounded-full tracking-wider">
+      <section className="relative bg-gradient-to-r from-red-50 via-white to-blue-50 text-slate-900 pt-14 pb-20 sm:pt-16 sm:pb-24 text-center border-b border-red-100">
+        <div className="max-w-4xl mx-auto px-4 relative z-10 flex flex-col items-center gap-5 sm:gap-6">
+          <span className="inline-block bg-red-100 text-[#DC2626] text-xs uppercase font-extrabold px-3.5 py-1.5 rounded-full tracking-wider mb-4 sm:mb-6">
             {t('about_header_badge')}
           </span>
-          <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight uppercase">
+          <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight uppercase leading-tight">
             {t('about_header_title')}
           </h1>
-          <p className="text-sm sm:text-base text-blue-100 max-w-xl mx-auto">
+          <p className="text-sm sm:text-base text-blue-100 max-w-xl mx-auto leading-relaxed">
             {t('about_header_desc')}
           </p>
         </div>
